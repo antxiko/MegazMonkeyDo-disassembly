@@ -1,0 +1,13 @@
+# STUP4.BAS: cambia el motor de sonido por el que trae las musicas del acto 4.
+
+B 10 CAMBIAR DE MUSICAS
+C 10 Pantalla limpia y la memoria desde 9700 libre: ahí se carga el fichero antes de instalarse
+C 20 Si el disco falla, a la 1000
+C 30 Control-Stop no hace nada
+C 100 El canal 1, para poder escribir el aviso
+C 102 Motor y músicas en un solo fichero, el del cuarto, que es una versión anterior del motor
+C 110 Busca el FM, calla todo y al acto
+C 1000 «Pulse RESET», una y otra vez. Aquí no se puede reintentar
+C 10000 Lo que hace Control-Stop: nada
+C 30000 Vuelve a limpiar y deja libre de D400 en adelante
+C 30010 El acto 4

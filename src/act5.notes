@@ -1,0 +1,120 @@
+# ACT5.BAS: el epilogo y los creditos. No hay que elegir nada. Lo comun con los demas actos, en src/comun.notes.
+
+V N el nombre o el oficio que toca, por su número en los dibujos
+V HP nada: aquí nadie la mira
+
+C 100 A cargar los dibujos
+C 1052 Los 16 juegos de colores de A1.PL; pone el tercero
+C 1054 Unos kanji que no llegan a usarse: la 4020 pone otros encima
+
+B 4000 EL EPILOGO
+C 4000 El jardín del hospital
+C 4020 Los kanji del epílogo. En los volcados estropeados, tampoco se puede leer
+C 5000 Todo seguido
+C 5010 Con su música
+C 5020 La vista baja por el camino: ella empuja su silla de ruedas
+C 5030 Dos semanas después. Dijeron que había sido una explosión de gas
+C 5050 Él, con el periquito
+C 5060 El médico no entiende que se cure tan deprisa
+C 5070 «Pero yo sí»
+C 5080 Ella
+C 5090 Él puede unirse al samurái, y ella puede curar
+C 5100 «Me salvó Yoshimi»
+C 5110 El jardín
+C 5120 El samurái no ha vuelto
+C 5130 A veces piensa que fue una pesadilla, y que de verdad fue el gas
+C 5140 Y a veces, lo contrario
+C 5145 Que todo fue verdad, y que esos dioses siguen atacando y siempre se dice que ha sido un accidente
+C 5150 Y que quien lo ha visto aparta la mirada y vuelve a su vida
+C 5160 Un chico rubio entra por la derecha; parece el de la biblioteca
+C 5170 Se vuelve. La música se va
+C 5180 Fin del epílogo
+
+B 6000 LOS CREDITOS
+C 6000 Los oficios y el rótulo final, en el mismo fichero que los del arranque
+C 6010 Los nombres
+C 6020 Los colores de los rótulos
+C 6030 Con la última música
+C 6100 Idea y guion
+C 6110 Un nombre, y se quita todo
+C 6120 Una pausa
+C 6125 En el listado, «designer»
+C 6130 Dibujos
+C 6140 El primero de seis
+C 6150 El segundo
+C 6160 El tercero
+C 6170 El cuarto
+C 6180 El quinto
+C 6190 El sexto
+C 6200 Una pausa
+C 6205 «music»
+C 6210 Música
+C 6220 El primero de tres
+C 6230 El segundo
+C 6240 El tercero
+C 6250 Una pausa
+C 6255 «sound»
+C 6258 Efectos de sonido
+C 6260 Un nombre
+C 6262 Una pausa
+C 6265 «prog»
+C 6270 Programa
+C 6280 El primero de cuatro
+C 6290 El segundo
+C 6300 El tercero
+C 6310 El cuarto
+C 6311 Una pausa
+C 6312 «m kan», por «ongaku kantoku»
+C 6313 Dirección del sonido
+C 6314 Un nombre
+C 6315 Una pausa
+C 6316 «m prog»
+C 6320 Programa de sonido
+C 6330 Un nombre
+C 6340 Una pausa
+C 6345 «s prog»
+C 6350 Programa de los efectos
+C 6360 Un nombre
+C 6370 Una pausa
+C 6375 «title»
+C 6380 Dibujo del título
+C 6390 Un nombre
+C 6400 Una pausa
+C 6405 «chara»
+C 6410 Diseño de los personajes
+C 6420 El primero de dos
+C 6430 El segundo
+C 6440 Una pausa
+C 6445 «conte»
+C 6450 Guion dibujado
+C 6460 El primero de tres
+C 6470 El segundo
+C 6480 El tercero
+C 6490 Una pausa más larga
+C 6495 «produce»
+C 6500 Producción
+C 6510 Sale con un kanji cambiado, 仁井田
+C 6520 Y enseguida, encima, el bueno: 仁井谷
+C 6530 Una pausa
+C 6540 Con la ayuda del departamento de ventas
+C 6550 A negro
+C 6560 La firma del equipo
+C 6570 MONKEYDO y, debajo, COMPILE ©1989
+C 6580 Un buen rato, y a negro
+C 6590 «Fin»
+C 6600 Y aquí se queda para siempre
+C 8000 «work», en el listado
+R 8010 credito_enciende
+C 8010 Sube el color 2 de negro a blanco
+R 8020 credito_apaga
+C 8020 Y lo baja
+R 8030 credito_nombre
+C 8030 Trae el nombre N a un rincón de la página 0
+C 8040 Lo descubre de izquierda a derecha en 25 pasos
+C 8050 Lo pone entero
+C 8060 Encima, el trozo que aún no toca
+C 8070 Y lo borra con XOR: el dibujo contra sí mismo
+C 8080 A la pantalla
+C 8090 Otro paso
+R 8100 credito_oficio
+C 8100 El oficio N

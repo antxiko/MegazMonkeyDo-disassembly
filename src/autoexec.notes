@@ -1,0 +1,64 @@
+# AUTOEXEC.BAS: lo que arranca el disco. Pone el motor de sonido, enseña los rotulos y deja centrar la imagen.
+
+V A$ la tecla pulsada
+V I cuentas
+V J cuentas: dos copias seguidas en el mismo sitio, para frenar
+V W cuánto se lleva mirando el teclado sin elegir; de 256 en adelante, a jugar
+V X ajuste horizontal de la imagen, de -7 a 7
+V XV el mismo ajuste, como lo guarda el VDP
+V Y ajuste vertical
+V YV el vertical, como lo guarda el VDP
+
+B 10 PREPARAR
+C 10 SCREEN 5 en la página 1; variables enteras y la memoria desde 9700 para el motor de sonido
+C 15 Pantalla apagada
+C 20 Si algo falla, vuelve a empezar la preparación desde la 1000
+C 30 Control-Stop no hace nada
+C 40 Primero, cargar
+
+B 100 EL ROTULO DE MONKEYDO Y COMPILE
+C 100 La primera música, con los dos letreros
+C 110 A negro sin que se note, y dibuja el mono de MONKEYDO arriba
+C 120 COMPILE, abajo
+C 130 Los enciende poco a poco y los deja un rato
+C 140 Los dos se cruzan: MONKEYDO baja de cuatro en cuatro puntos, dibujándose con XOR
+C 150 Y COMPILE sube a la vez
+C 160 Otra pasada igual con XOR borra el rastro
+C 170 El de COMPILE
+C 180 Un golpe, fundido a negro y la música se va
+C 190 El muñeco del «equipo Bayoen-kun», con su música
+C 200 Y su firma, a mano
+
+B 500 CENTRAR LA IMAGEN
+C 500 La cuenta de espera
+C 510 El ajuste que ya tenga el ordenador (R#18): horizontal
+C 520 Y vertical
+C 530 De la forma del VDP, 0 a 15, a la del BASIC, -7 a 8
+C 540 Lo mismo
+C 545 La barra o el botón: a jugar ya
+C 550 Sin tocar nada, 256 vueltas y a jugar
+C 560 Derecha o izquierda; pulsar no pone la cuenta a cero
+C 570 Arriba o abajo
+C 580 Tope por un lado
+C 590 Y por el otro
+C 600 Tope por arriba
+C 610 Y por abajo
+C 620 Mueve la imagen
+C 640 Otra vuelta
+
+B 1000 CARGAR
+R 1000 carga
+C 1000 También es donde caen los errores
+C 1010 El canal 1 para escribir en la pantalla
+C 1020 El motor de sonido, con sus músicas: BLOAD lo ejecuta y él se instala
+C 1030 Los rótulos, descomprimidos de la página 3 a la 1
+C 1040 Busca el FM y calla todo
+C 1050 Los colores: el noveno juego
+C 1060 Enciende la pantalla y empieza
+
+B 3000 A JUGAR
+C 3000 Fundido a negro
+C 3010 Más sitio para cadenas; de D400 para arriba, los colores
+C 3020 Apaga la música y espera
+C 3030 El primer acto
+C 10000 Lo que hace Control-Stop: nada

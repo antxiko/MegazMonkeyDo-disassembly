@@ -1,0 +1,241 @@
+# Que hay en cada byte del disco: sector+desplazamiento, cuantos bytes, de que clase y que es. Lo escribe tools/plano.py siguiendo la FAT;
+# cuatro ficheros -LOGO.COM, ACT2.BAS, HOME.PCM y A3-5.COM- estan partidos en trozos que no van seguidos.
+   0+000     512  programa  el sector de arranque, src/arranque.asm
+   1+000    1536  fat       la FAT
+   4+000    1536  fat       la segunda FAT, igual
+   7+000    3584  lista     los 73 ficheros, con sus fechas
+  14+000       7  cabecera  A1.PL: la de BLOAD, a la direccion D400
+  14+007     512  colores   A1.PL: 16 juegos de 16 colores
+  15+007     505  detras    A1.PL: del final del fichero al del trozo
+  16+000   15996  programa  ACT1.BAS: src/act1.asm
+  47+07C     388  detras    ACT1.BAS: del final del fichero al del trozo
+  48+000    1167  programa  AUTOEXEC.BAS: src/autoexec.asm
+  50+08F     881  detras    AUTOEXEC.BAS: del final del fichero al del trozo
+  52+000       7  cabecera  A-2.COM: la de BLOAD, a la direccion 0000
+  52+007    9690  dibujo    A-2.COM, comprimido
+  70+1E1     543  detras    A-2.COM: del final del fichero al del trozo
+  72+000       7  cabecera  A-3.COM: la de BLOAD, a la direccion 0000
+  72+007   12832  dibujo    A-3.COM, comprimido
+  97+027     473  detras    A-3.COM: del final del fichero al del trozo
+  98+000       7  cabecera  A-4.COM: la de BLOAD, a la direccion 0000
+  98+007   11251  dibujo    A-4.COM, comprimido
+ 119+1FA       6  sobra     A-4.COM: detras del 0 que acaba el dibujo; no se mira
+ 120+000       7  cabecera  A-7.COM: la de BLOAD, a la direccion 0000
+ 120+007    8857  dibujo    A-7.COM, comprimido
+ 137+0A0     352  detras    A-7.COM: del final del fichero al del trozo
+ 138+000       7  cabecera  A-8.COM: la de BLOAD, a la direccion 0000
+ 138+007   11104  dibujo    A-8.COM, comprimido
+ 159+167     153  detras    A-8.COM: del final del fichero al del trozo
+ 160+000       7  cabecera  A-9.COM: la de BLOAD, a la direccion 0000
+ 160+007   11640  dibujo    A-9.COM, comprimido
+ 182+17F     641  detras    A-9.COM: del final del fichero al del trozo
+ 184+000       7  cabecera  A-1.COM: la de BLOAD, a la direccion 0000
+ 184+007   12139  dibujo    A-1.COM, comprimido
+ 207+172      14  sobra     A-1.COM: detras del 0 que acaba el dibujo; no se mira
+ 207+180     128  detras    A-1.COM: del final del fichero al del trozo
+ 208+000       7  cabecera  A-5.COM: la de BLOAD, a la direccion 0000
+ 208+007   14379  dibujo    A-5.COM, comprimido
+ 236+032      78  sobra     A-5.COM: detras del 0 que acaba el dibujo; no se mira
+ 236+080     896  detras    A-5.COM: del final del fichero al del trozo
+ 238+000       7  cabecera  A-6.COM: la de BLOAD, a la direccion 0000
+ 238+007   10023  dibujo    A-6.COM, comprimido
+ 257+12E     210  detras    A-6.COM: del final del fichero al del trozo
+ 258+000       7  cabecera  LOGO.COM: la de BLOAD, a la direccion 0000
+ 258+007    3065  dibujo    LOGO.COM, comprimido
+ 264+000       7  cabecera  ASCC.COM: la de BLOAD, a la direccion 0000
+ 264+007    7207  dibujo    ASCC.COM, comprimido
+ 278+02E     978  detras    ASCC.COM: del final del fichero al del trozo
+ 280+000       7  cabecera  BASAM1.OBJ: de 9700 en adelante, y se ejecuta en 9700
+ 280+007     256  programa  BASAM1.OBJ: el instalador, src/instala.asm
+ 280+107   15445  programa  BASAM1.OBJ: el motor y las musicas, src/musica1.asm
+ 310+15C     676  detras    BASAM1.OBJ: del final del fichero al del trozo
+ 312+000       7  cabecera  ACT1.DAT: la de BLOAD, a la direccion 0000
+ 312+007       2  largo     ACT1.DAT: cuantos bytes de pantalla ocupan sus letras
+ 312+009    1143  letras    ACT1.DAT: cifras y kanji de una escena
+ 314+080     896  detras    ACT1.DAT: del final del fichero al del trozo
+ 316+000       7  cabecera  KYOUSITU.PCM: la de BLOAD, a la direccion 0000
+ 316+007   14969  voz       KYOUSITU.PCM: el grito y los cristales de la clase
+ 345+080     384  detras    KYOUSITU.PCM: del final del fichero al del trozo
+ 346+000       7  cabecera  BAKUHATU.PCM: la de BLOAD, a la direccion 0000
+ 346+007    4345  voz       BAKUHATU.PCM: la explosion
+ 354+100     768  detras    BAKUHATU.PCM: del final del fichero al del trozo
+ 356+000       7  cabecera  KIETYAE.PCM: la de BLOAD, a la direccion 0000
+ 356+007    2937  voz       KIETYAE.PCM: el grito del ninio
+ 361+180     128  detras    KIETYAE.PCM: del final del fichero al del trozo
+ 362+000       7  cabecera  MOSURA.PCM: la de BLOAD, a la direccion 0000
+ 362+007    6393  voz       MOSURA.PCM: los demonios de la calle
+ 374+100     768  detras    MOSURA.PCM: del final del fichero al del trozo
+ 376+000       7  cabecera  HOME.PCM: la de BLOAD, a la direccion 0000
+ 376+007    5113  voz       HOME.PCM: los demonios y el armario de la casa
+ 386+000       7  cabecera  A2-1.COM: la de BLOAD, a la direccion 0000
+ 386+007    4510  dibujo    A2-1.COM, comprimido
+ 394+1A5     603  detras    A2-1.COM: del final del fichero al del trozo
+ 396+000       7  cabecera  A2-3.COM: la de BLOAD, a la direccion 0000
+ 396+007   15687  dibujo    A2-3.COM, comprimido
+ 426+14E     690  detras    A2-3.COM: del final del fichero al del trozo
+ 428+000       7  cabecera  A2-4.COM: la de BLOAD, a la direccion 0000
+ 428+007   13757  dibujo    A2-4.COM, comprimido
+ 454+1C4      60  sobra     A2-4.COM: detras del 0 que acaba el dibujo; no se mira
+ 455+000     512  detras    A2-4.COM: del final del fichero al del trozo
+ 456+000       7  cabecera  A2-5.COM: la de BLOAD, a la direccion 0000
+ 456+007   11230  dibujo    A2-5.COM, comprimido
+ 477+1E5      27  sobra     A2-5.COM: detras del 0 que acaba el dibujo; no se mira
+ 478+000       7  cabecera  A2-6.COM: la de BLOAD, a la direccion 0000
+ 478+007   15912  dibujo    A2-6.COM, comprimido
+ 509+02F     465  detras    A2-6.COM: del final del fichero al del trozo
+ 510+000       7  cabecera  A2-7.COM: la de BLOAD, a la direccion 0000
+ 510+007    8901  dibujo    A2-7.COM, comprimido
+ 527+0CC     308  detras    A2-7.COM: del final del fichero al del trozo
+ 528+000       7  cabecera  A2-8.COM: la de BLOAD, a la direccion 0000
+ 528+007   13285  dibujo    A2-8.COM, comprimido
+ 553+1EC      20  detras    A2-8.COM: del final del fichero al del trozo
+ 554+000       7  cabecera  A2-9.COM: la de BLOAD, a la direccion 0000
+ 554+007   14656  dibujo    A2-9.COM, comprimido
+ 582+147      57  sobra     A2-9.COM: detras del 0 que acaba el dibujo; no se mira
+ 582+180     640  detras    A2-9.COM: del final del fichero al del trozo
+ 584+000    2048  programa  ACT2.BAS: src/act2.asm
+ 588+000       7  cabecera  A2-2.COM: la de BLOAD, a la direccion 0000
+ 588+007   14397  dibujo    A2-2.COM, comprimido
+ 616+044     956  detras    A2-2.COM: del final del fichero al del trozo
+ 618+000   17954  programa  ACT2.BAS: src/act2.asm
+ 653+022     478  detras    ACT2.BAS: del final del fichero al del trozo
+ 654+000     238  programa  STUP2.BAS: src/stup2.asm
+ 654+0EE     786  detras    STUP2.BAS: del final del fichero al del trozo
+ 656+000       7  cabecera  A2.PLL: la de BLOAD, a la direccion D600
+ 656+007     288  colores   A2.PLL: 9 juegos de 16 colores
+ 656+127     729  detras    A2.PLL: del final del fichero al del trozo
+ 658+000       7  cabecera  MR-F.DAT: la de BLOAD, a la direccion 0000
+ 658+007       2  largo     MR-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 658+009    1143  letras    MR-F.DAT: cifras y kanji de una escena
+ 660+080     896  detras    MR-F.DAT: del final del fichero al del trozo
+ 662+000       7  cabecera  IR-F.DAT: la de BLOAD, a la direccion 0000
+ 662+007       2  largo     IR-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 662+009    1143  letras    IR-F.DAT: cifras y kanji de una escena
+ 664+080     896  detras    IR-F.DAT: del final del fichero al del trozo
+ 666+000       7  cabecera  SK-F.DAT: la de BLOAD, a la direccion 0000
+ 666+007       2  largo     SK-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 666+009    1143  letras    SK-F.DAT: cifras y kanji de una escena
+ 668+080     896  detras    SK-F.DAT: del final del fichero al del trozo
+ 670+000       7  cabecera  KO-F.DAT: la de BLOAD, a la direccion 0000
+ 670+007       2  largo     KO-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 670+009     631  letras    KO-F.DAT: cifras y kanji de una escena
+ 671+080     384  detras    KO-F.DAT: del final del fichero al del trozo
+ 672+000       7  cabecera  SO-F.DAT: la de BLOAD, a la direccion 0000
+ 672+007       2  largo     SO-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 672+009    1143  letras    SO-F.DAT: cifras y kanji de una escena
+ 674+080     896  detras    SO-F.DAT: del final del fichero al del trozo
+ 676+000       7  cabecera  BL-F.DAT: la de BLOAD, a la direccion 0000
+ 676+007       2  largo     BL-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 676+009    1143  letras    BL-F.DAT: cifras y kanji de una escena
+ 678+080     896  detras    BL-F.DAT: del final del fichero al del trozo
+ 680+000       7  cabecera  IE-F.DAT: la de BLOAD, a la direccion 0000
+ 680+007       2  largo     IE-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 680+009    1143  letras    IE-F.DAT: cifras y kanji de una escena
+ 682+080     896  detras    IE-F.DAT: del final del fichero al del trozo
+ 684+000       7  cabecera  GT-F.DAT: la de BLOAD, a la direccion 0000
+ 684+007       2  largo     GT-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 684+009    1143  letras    GT-F.DAT: cifras y kanji de una escena
+ 686+080     896  detras    GT-F.DAT: del final del fichero al del trozo
+ 688+000       7  cabecera  BT-F.DAT: la de BLOAD, a la direccion 0000
+ 688+007       2  largo     BT-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 688+009    1143  letras    BT-F.DAT: cifras y kanji de una escena
+ 690+080     896  detras    BT-F.DAT: del final del fichero al del trozo
+ 692+000       7  cabecera  KZ-F.DAT: la de BLOAD, a la direccion 0000
+ 692+007       2  largo     KZ-F.DAT: cuantos bytes de pantalla ocupan sus letras
+ 692+009    1143  letras    KZ-F.DAT: cifras y kanji de una escena
+ 694+080     896  detras    KZ-F.DAT: del final del fichero al del trozo
+ 696+000       7  cabecera  BASAM2.OBJ: de 9700 en adelante, y se ejecuta en 9700
+ 696+007     256  programa  BASAM2.OBJ: el instalador, src/instala.asm
+ 696+107   14684  programa  BASAM2.OBJ: el motor y las musicas, src/musica2.asm
+ 725+063     413  detras    BASAM2.OBJ: del final del fichero al del trozo
+ 726+000       7  cabecera  KNOCK.PCM: la de BLOAD, a la direccion 0000
+ 726+007     889  voz       KNOCK.PCM: llamar a la puerta
+ 727+180     128  detras    KNOCK.PCM: del final del fichero al del trozo
+ 728+000       7  cabecera  DOG.PCM: la de BLOAD, a la direccion 0000
+ 728+007    5753  voz       DOG.PCM: el ladrido
+ 739+080     384  detras    DOG.PCM: del final del fichero al del trozo
+ 740+000    9383  programa  KZ.BAS: src/kz.asm
+ 758+0A7     857  detras    KZ.BAS: del final del fichero al del trozo
+ 760+000    4992  voz       HOME.PCM: los demonios y el armario de la casa
+ 769+180     128  detras    HOME.PCM: del final del fichero al del trozo
+ 770+000       7  cabecera  A3-5.COM: la de BLOAD, a la direccion 0000
+ 770+007   11257  dibujo    A3-5.COM, comprimido
+ 792+000       7  cabecera  BASAM3.OBJ: de 9700 en adelante, y se ejecuta en 9700
+ 792+007     256  programa  BASAM3.OBJ: el instalador, src/instala.asm
+ 792+107   15411  programa  BASAM3.OBJ: el motor y las musicas, src/musica3.asm
+ 822+13A     710  detras    BASAM3.OBJ: del final del fichero al del trozo
+ 824+000       7  cabecera  BASAM4.OBJ: de 9700 en adelante, y se ejecuta en 9700
+ 824+007     256  programa  BASAM4.OBJ: el instalador, src/instala.asm
+ 824+107   11943  programa  BASAM4.OBJ: el motor y las musicas, src/musica4.asm
+ 847+1AE      82  detras    BASAM4.OBJ: del final del fichero al del trozo
+ 848+000       7  cabecera  BASAM5.OBJ: de 9700 en adelante, y se ejecuta en 9700
+ 848+007     256  programa  BASAM5.OBJ: el instalador, src/instala.asm
+ 848+107   12613  programa  BASAM5.OBJ: el motor y las musicas, src/musica5.asm
+ 873+04C     436  detras    BASAM5.OBJ: del final del fichero al del trozo
+ 874+000    3341  dibujo    A3-5.COM, comprimido
+ 880+10D     755  detras    A3-5.COM: del final del fichero al del trozo
+ 882+000       7  cabecera  A3-4.COM: la de BLOAD, a la direccion 0000
+ 882+007   12572  dibujo    A3-4.COM, comprimido
+ 906+123     733  detras    A3-4.COM: del final del fichero al del trozo
+ 908+000       7  cabecera  A3-3.COM: la de BLOAD, a la direccion 0000
+ 908+007   13356  dibujo    A3-3.COM, comprimido
+ 934+033     973  detras    A3-3.COM: del final del fichero al del trozo
+ 936+000       7  cabecera  A3-2.COM: la de BLOAD, a la direccion 0000
+ 936+007   12985  dibujo    A3-2.COM, comprimido
+ 961+0C0     320  detras    A3-2.COM: del final del fichero al del trozo
+ 962+000       7  cabecera  A3-1.COM: la de BLOAD, a la direccion 0000
+ 962+007    8835  dibujo    A3-1.COM, comprimido
+ 979+08A     374  detras    A3-1.COM: del final del fichero al del trozo
+ 980+000     239  programa  STUP3.BAS: src/stup3.asm
+ 980+0EF     785  detras    STUP3.BAS: del final del fichero al del trozo
+ 982+000   12807  programa  ACT3.BAS: src/act3.asm
+1007+007     505  detras    ACT3.BAS: del final del fichero al del trozo
+1008+000       7  cabecera  A4-1.COM: la de BLOAD, a la direccion 0000
+1008+007   12912  dibujo    A4-1.COM, comprimido
+1033+077     393  detras    A4-1.COM: del final del fichero al del trozo
+1034+000       7  cabecera  A4-3.COM: la de BLOAD, a la direccion 0000
+1034+007   16589  dibujo    A4-3.COM, comprimido
+1066+0D4     812  detras    A4-3.COM: del final del fichero al del trozo
+1068+000       7  cabecera  A4-4.COM: la de BLOAD, a la direccion 0000
+1068+007   17222  dibujo    A4-4.COM, comprimido
+1101+14D     179  detras    A4-4.COM: del final del fichero al del trozo
+1102+000       7  cabecera  A4-5.COM: la de BLOAD, a la direccion 0000
+1102+007   11930  dibujo    A4-5.COM, comprimido
+1125+0A1     351  detras    A4-5.COM: del final del fichero al del trozo
+1126+000       7  cabecera  A4-6.COM: la de BLOAD, a la direccion 0000
+1126+007   13127  dibujo    A4-6.COM, comprimido
+1151+14E     178  detras    A4-6.COM: del final del fichero al del trozo
+1152+000       7  cabecera  A4-7.COM: la de BLOAD, a la direccion 0000
+1152+007    6774  dibujo    A4-7.COM, comprimido
+1165+07D     387  detras    A4-7.COM: del final del fichero al del trozo
+1166+000       7  cabecera  A4-8.COM: la de BLOAD, a la direccion 0000
+1166+007   13837  dibujo    A4-8.COM, comprimido
+1193+014     492  detras    A4-8.COM: del final del fichero al del trozo
+1194+000       7  cabecera  A4-2.COM: la de BLOAD, a la direccion 0000
+1194+007   16127  dibujo    A4-2.COM, comprimido
+1225+106     250  detras    A4-2.COM: del final del fichero al del trozo
+1226+000   14392  programa  ACT4.BAS: src/act4.asm
+1254+038     968  detras    ACT4.BAS: del final del fichero al del trozo
+1256+000    6959  programa  ACT5.BAS: src/act5.asm
+1269+12F     209  detras    ACT5.BAS: del final del fichero al del trozo
+1270+000     239  programa  STUP4.BAS: src/stup4.asm
+1270+0EF     785  detras    STUP4.BAS: del final del fichero al del trozo
+1272+000     239  programa  STUP5.BAS: src/stup5.asm
+1272+0EF     785  detras    STUP5.BAS: del final del fichero al del trozo
+1274+000    3072  dibujo    LOGO.COM, comprimido
+1280+000       7  cabecera  NAME.COM: la de BLOAD, a la direccion 0000
+1280+007   12393  dibujo    NAME.COM, comprimido
+1304+070     912  detras    NAME.COM: del final del fichero al del trozo
+1306+000       7  cabecera  A5-1.COM: la de BLOAD, a la direccion 0000
+1306+007   13941  dibujo    A5-1.COM, comprimido
+1333+07C     388  detras    A5-1.COM: del final del fichero al del trozo
+1334+000       7  cabecera  END-F.DAT: la de BLOAD, a la direccion 0000
+1334+007       2  largo     END-F.DAT: cuantos bytes de pantalla ocupan sus letras
+1334+009    1143  letras    END-F.DAT: cifras y kanji de una escena
+1336+080     896  detras    END-F.DAT: del final del fichero al del trozo
+1338+000       7  cabecera  LAST.PCM: la de BLOAD, a la direccion 0000
+1338+007    8697  voz       LAST.PCM: los gritos del acto 4
+1355+000     512  detras    LAST.PCM: del final del fichero al del trozo
+1356+000     199  dibujo    LOGO.COM, comprimido
+1356+0C7     825  detras    LOGO.COM: del final del fichero al del trozo
+1358+000   41984  libre     sin usar

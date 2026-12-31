@@ -1,0 +1,169 @@
+# KZ.BAS: lo que pasa en la biblioteca con el rubio y la mujer del pelo gris. Se entra desde ACT2.BAS y se vuelve a el. Lo comun con los actos, en src/comun.notes.
+
+V HP nada: aquí nadie la mira
+V Y altura del primer dibujo que sube
+V Y1 altura del segundo, que va el doble de deprisa
+V Y2 la del tercero, cuatro veces más deprisa
+
+C 10 SCREEN 5 con la página 3 a la vista; la memoria desde D600. Los colores siguen ahí desde el acto 2
+C 100 A la primera escena
+C 50 Busca el chip de FM y calla lo que sonara
+C 1045 Repite un trozo de fondo liso cinco veces en la página 0: con él se borran las escenas
+C 1054 Los kanji de la escuela
+C 1080 Recoge los avisos que ha dejado ACT2.BAS en la VRAM
+
+B 5000 LA BIBLIOTECA, ANTES
+R 5000 sala
+C 5000 F(15), si ha visto el libro; F(16), si lo ha cogido
+C 5010 Los dibujos de la biblioteca
+C 5040 La sala
+C 5050 La enciende
+R 5060 sala_menu
+C 5060 Tres órdenes
+C 5070 Lee los nombres
+C 5080 Mirar, coger, salir
+C 5090 A dónde llevan
+C 5100 Mirar
+C 5110 El libro se ofrece si se ha cogido
+C 5120 Lee los nombres
+C 5130 Alrededor, la estantería, el libro
+C 5140 A dónde llevan
+C 5150 Muchos libros, para ser un colegio
+C 5160 La estantería
+C 5180 «La leyenda del samurái» llama la atención. F(15) a 1
+C 5190 Lo abre, y está todo en blanco. Llegan ellos
+C 5200 Lo coge. F(16) a 1
+C 5210 Aún no ha visto ninguno
+C 5220 No le deja salir sin mirar el libro
+C 5240 Sus dibujos
+R 5250 sala_dibuja
+C 5250 La sala
+R 5260 sala_libro
+C 5260 El lomo del libro
+
+B 6000 LOS DOS DE LA BIBLIOTECA
+R 6000 dos
+C 6000 F(15), cuánto se ha hablado; F(16), si ya les ha visto lo que llevan dentro
+C 6010 Los kanji de esta escena
+C 6040 Él con el libro
+C 6050 Una sombra a cada lado: aparecen
+C 6055 Los dos en grande, con su música
+R 6060 dos_menu
+C 6060 Concentrarse se ofrece después de hablar
+C 6070 Lee los nombres
+C 6080 Hablar, moverse, concentrarse
+C 6090 A dónde llevan
+C 6100 Hablar: cambia si ya se les ha visto de verdad
+C 6110 La segunda vez, él pregunta
+C 6120 «Dicen que gritaste que habías visto un samurái»
+C 6125 «Y mataste a mi amigo, Death Hopper.» Habla ella: se le mueve la boca. F(15) a 1
+C 6130 «¿Quiénes sois?»
+C 6140 Moverse: no le dejan irse
+C 6150 Concentrarse otra vez: «¿Quiénes son estos?»
+C 6160 Concentrarse: ve lo que llevan detrás
+C 6170 «Tu poder es fuerte, si puedes ver a quien me posee.» F(16) a 1
+C 6180 Lo que toca decir
+C 6190 «¿Vosotros...?»
+C 6200 Unos dibujos suben desde el suelo. F(15) a 1
+C 6210 «Nuestra fuerza y la tuya resuenan. ¿Te unes a nosotros?»
+C 6215 «Juntos no habrá nada que no podamos hacer»
+C 6220 Ella no quiere: «A este lo destrozo yo aquí mismo»
+C 6230 Él la calma
+C 6240 «¡Pues me voy!»
+C 6250 Se va, y queda solo él. F(15) a 2
+C 6260 «¿Qué sois?»
+C 6270 «Soy el dios maligno Orgel. Este mundo será nuestro.» Y a la parte final
+
+B 6500 LOS DOS DE LA BIBLIOTECA: SUS DIBUJOS
+C 6500 Las rutinas de esta escena
+R 6510 dos_libro
+C 6510 Él, mirando el libro
+R 6520 dos_llegan
+C 6520 «Tú eres Yoshitaka.» Levanta la cabeza
+C 6530 Monta las tres figuras en la página 0
+C 6540 Mira a la derecha: la vista se desplaza hasta el primero
+C 6550 Y a la izquierda, hasta la otra
+R 6560 dos_dibuja
+C 6560 Los dos sobre un fondo gris
+R 6570 dos_boca_ella
+C 6570 La boca de ella, cerrada
+R 6580 dos_boca_abre
+C 6580 Y abierta
+R 6590 dos_sombra
+C 6590 El demonio azul sale por detrás de él: 64 pasos, medio dibujo
+C 6600 Todo se monta en la página 0 y se copia
+C 6610 Y la otra mitad
+C 6620 El mismo montaje, con las dos piezas
+R 6630 dos_suben
+C 6630 Tres dibujos suben a distinta velocidad. Guarda el fondo
+C 6640 Tres alturas de salida, y 51 vueltas
+C 6650 Guarda lo que tapará el primero, si está a la vista
+C 6660 El segundo
+C 6670 Lo mismo
+C 6680 El tercero
+C 6690 Lo mismo
+C 6700 Pinta el primero
+C 6710 El segundo
+C 6720 El tercero
+C 6730 A la pantalla
+C 6740 Repone el fondo, en orden contrario
+C 6750 El segundo
+C 6760 Y el primero
+C 6770 Sube cada uno a su paso: 2, 4 y 8 puntos
+R 6790 dos_boca_el
+C 6790 La boca de él
+
+B 7000 EL PACTO DE SANGRE
+R 7000 pacto
+C 7000 F(15), si ya se ha cortado él; F(16), si se ha cogido el cuchillo
+C 7010 El cuchillo y la luz
+C 7040 El rubio, de cerca
+C 7050 La misma música
+R 7060 pacto_menu
+C 7060 De dos a cinco órdenes, según lo que se haya hecho
+C 7070 Lee los nombres
+C 7080 Hablar, mirar, negarse, coger el cuchillo, cortarse el dedo
+C 7090 Las dos primeras hacen lo mismo
+C 7100 Hablar o mirar
+C 7110 «Hagamos un pacto de sangre»; saca el cuchillo
+C 7120 El corte, en un fogonazo
+C 7130 Y otra vez él, con el dedo herido
+C 7140 «Vamos, córtate. Juntemos la sangre.» F(15) a 1
+C 7150 «¿Qué dices?»
+C 7160 «¡Vamos!»
+C 7170 Negarse: «¿Y si digo que no?»
+C 7180 «Qué tonto eres»
+C 7190 Su cuerpo se mueve solo: se llega al mismo sitio
+C 7200 Coger el cuchillo. F(16) a 1
+C 7210 El corte
+C 7220 La sangre cae
+C 7230 «Con esto ya somos hermanos»
+C 7240 Algo brilla: la espada Sohaken
+C 7250 «¿Por qué la tienes tú?»
+C 7260 «Has manchado la ceremonia. No te lo perdono»
+C 7270 «Cuando podamos cruzar el tiempo y el espacio, este mundo será del rey de los dioses malignos»
+C 7280 A negro
+C 7285 Pone F(5) a 1 en la VRAM: ACT2.BAS lo mira al empezar y sigue en la escuela
+
+B 7500 EL PACTO: SUS DIBUJOS
+C 7500 Las rutinas del pacto
+R 7510 pacto_el
+C 7510 Él, de frente
+R 7520 pacto_cuchillo
+C 7520 El cuchillo sube desde abajo
+R 7530 pacto_corta
+C 7530 Se lleva el cuchillo al dedo
+C 7540 Corta
+C 7550 Y enseña la sangre
+R 7560 pacto_rayo
+C 7560 Dos planos montados fuera de la vista: rayas blancas y la cara de él
+C 7570 La cara, sobre negro
+C 7580 Primero la cara
+C 7590 Luego el fogonazo
+C 7600 Y los ojos
+R 7610 pacto_dedo
+C 7610 El dedo con sangre
+R 7620 pacto_boca
+C 7620 La boca, sonriendo
+R 7630 pacto_boca_2
+C 7630 Y ya sin sonreír

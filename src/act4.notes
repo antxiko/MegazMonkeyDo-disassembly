@@ -1,0 +1,296 @@
+# ACT4.BAS: el samurai se une a Yoshitaka, la puerta de la hermana y la pelea. Lo comun con los demas actos, en src/comun.notes.
+
+V J cuentas
+V X un número al azar; en la aparición final, cuál de los tres dibujos toca
+V Y otro número al azar
+V HP nada: aquí nadie la mira
+
+C 10 SCREEN 5 con la página 3 a la vista; la memoria desde D600, para los colores de A2.PLL
+C 100 A cargar los dibujos
+C 1052 Los nueve juegos de colores; pone el tercero
+C 1054 Los kanji de la primera mitad
+
+B 4000 LOS DIBUJOS Y LAS VOCES
+C 4000 Las piezas de la armadura
+C 4010 Él con el pelo de punta
+C 4020 Las dos voces del acto. En los volcados estropeados, el juego se para aquí
+
+B 5000 1. LA TRANSFORMACION
+C 5000 No hay menú: todo seguido
+C 5030 Colores
+C 5040 Con su música
+C 5100 «La ira dejó en blanco a Yoshitaka. ¡El samurái entra en él!»
+C 5110 Tres dibujos que se turnan 21 veces: la luz le sube por el cuerpo
+C 5120 El brazo: primero las líneas en rojo y luego el dibujo
+C 5130 El pecho, igual
+C 5140 Las piernas: líneas, dibujo y armadura
+C 5150 Los ojos de la máscara
+C 5160 Entero, con un grito grabado: el 10 lo hace mucho más lento y grave
+C 5170 A negro
+
+B 6000 2. ANTES DE SUBIR
+C 6000 La puerta, la hermana y la mujer
+C 6010 Aquí hubo algo
+C 6020 Con otra música
+C 6030 Él se mira las manos: suben por los dos lados
+C 6040 Montado en la página 0
+C 6050 «¿Q-qué es esto?»
+C 6060 «Te he poseído»
+C 6070 Aquí hubo algo
+C 6075 Y aquí
+C 6080 «No hay tiempo que perder»
+C 6090 «¡Es verdad! ¡Yoshimi!»
+
+B 7000 3. LA PUERTA DE YOSHIMI
+R 7000 puerta
+C 7000 F(15), si ya ha intentado cortarla
+C 7010 La puerta
+R 7020 puerta_menu
+C 7020 Cinco órdenes
+C 7030 Mirar, registrar, hablar, cortar, concentrarse
+C 7040 A dónde llevan
+C 7050 Parece cerrada
+C 7060 Está cerrada
+C 7070 «¡Yoshimi!»
+C 7075 La segunda vez, desde la barrera
+C 7080 «¡Corta la puerta!»
+C 7090 «¡Vale!»
+C 7100 «¡Kihado, Sohaken!» y un fogonazo
+C 7110 «¿Hay una barrera?»
+C 7120 «¿Quién la ha puesto?»
+C 7130 «No lo sé.» F(15) a 1
+C 7140 Concentrarse: otro fogonazo
+C 7150 Si no ha intentado cortarla, no pasa nada
+C 7160 La puerta se rompe: nueve agujeros al azar
+R 7500 fogonazo
+C 7500 El fondo, blanco de golpe, y se apaga
+
+B 8000 4. LA MUJER
+R 8000 mujer
+C 8000 F(15), por dónde va la conversación
+C 8010 El cuarto
+C 8020 «¡Yoshimi! ¿Estás bien?»
+C 8030 «¿Hermano...?»
+C 8040 Los dos, de cerca
+R 8100 mujer_menu
+C 8100 Mirar y hablar
+C 8110 Sus nombres
+C 8120 A dónde llevan
+C 8125 Con la mujer delante, mirar la mira a ella
+C 8130 «¿No te han atacado?»
+C 8140 Lo que toca decir
+C 8150 «¿No estás herida?» F(15) a 1
+C 8160 La vista se va hacia la derecha: «Por fin se ha roto la barrera.» F(15) a 2
+C 8170 «¡Tú!»
+C 8180 «Cuidado, tiene mucha más fuerza que los otros.» F(15) a 3
+C 8190 «Yo no soy como Orgel: no te quiero de amigo»
+C 8200 «Mataste a mi querido Death Hopper»
+C 8210 «Este es tu último banquete. ¡Muere!»
+C 8220 «Matasteis a mis padres. No pararé hasta acabar con todos»
+C 8230 «¡El último banquete es el tuyo!»
+R 8500 mujer_cama
+C 8500 Yoshimi, encogida en la cama
+R 8510 mujer_boca
+C 8510 Mueve la boca
+R 8520 mujer_abraza
+C 8520 Los dos, de cerca
+R 8530 mujer_cabeza
+C 8530 Ella mueve la cabeza, dos veces
+C 8540 El otro dibujo
+R 8550 mujer_aparece
+C 8550 El plano se ensancha hacia la derecha, hasta la mujer
+R 8560 mujer_el
+C 8560 Él se vuelve
+R 8570 mujer_cara
+C 8570 Ella, de cerca, con Yoshimi delante
+R 8580 mujer_enfrente
+C 8580 Él, entero
+R 8590 mujer_energia
+C 8590 Unos rayos azules se turnan a su alrededor, 21 veces
+
+B 9000 5. FUERA
+R 9000 fuera
+C 9000 El héroe de cerca y en trozos
+C 9010 El enemigo y el tajo
+C 9020 Los kanji de la pelea
+C 9030 Con la música de la pelea
+C 9040 Él entra desde la derecha
+C 9100 «Criatura que te arrastras en la oscuridad...»
+C 9110 «Mi deber es devolverte a ella»
+C 9120 «¡Desaparece de este mundo!»
+C 9130 «La criatura eres tú»
+R 9500 fuera_entra
+C 9500 La figura entera se desliza hacia la izquierda
+R 9510 fuera_cara
+C 9510 El plano de cerca
+R 9520 fuera_mano
+C 9520 La mano, abierta
+R 9530 fuera_mira
+C 9530 La cara
+R 9540 fuera_puno
+C 9540 Y el puño
+R 9550 fuera_brilla
+C 9550 Un fogonazo despacio
+R 9560 fuera_enemigo
+C 9560 El enemigo sube desde abajo
+
+B 10000 6. LA PELEA
+R 10000 pelea
+C 10000 F(15), nada: se queda a cero
+C 10005 Pantalla limpia
+R 10010 pelea_vuelta
+C 10010 Él, en guardia
+C 10100 Cuatro poderes, o tres si F(15) valiera 1, que aquí no pasa
+C 10105 Saca el menú
+C 10110 Onda de choque, rayo de tierra, llama purificadora, la espada Sohaken
+C 10120 A dónde llevan
+C 10130 La onda: fogonazo blanco
+C 10140 La llama: rojo
+C 10150 El rayo: azul
+C 10160 El enemigo no se inmuta
+C 10170 «¡No me hace nada!»
+C 10180 «¡Onda de la gran destrucción!»
+C 10190 Le dan, y vuelta a empezar. No hay vida que perder
+C 10200 La espada: cómo usarla
+C 10210 Cortar o clavar
+C 10220 A dónde llevan
+C 10230 Cortar: el tajo, en tres trazos
+C 10240 «¡Ni un rasguño!»
+C 10250 Clavar: sigue la pelea
+R 10500 pelea_guardia
+C 10500 Él, en guardia
+R 10600 pelea_blanco
+C 10600 Blanco, que se apaga despacio
+R 10610 pelea_rojo
+C 10610 Rojo
+R 10620 pelea_azul
+C 10620 Azul
+R 10630 pelea_enemigo
+C 10630 El enemigo, de lejos
+R 10640 pelea_llamas
+C 10640 El suelo revienta en tres pasos: el primero
+C 10650 Más alto
+C 10660 Y más
+R 10670 pelea_hueco
+C 10670 Un hueco negro
+R 10680 pelea_copia
+C 10680 A la pantalla
+R 10690 pelea_tajo
+C 10690 El trazo de la espada
+C 10700 El segundo
+C 10710 Y las chispas
+R 10720 pelea_alza
+C 10720 Alza la espada, y el plano sube con ella
+
+B 11000 7. LA ESPADA CLAVADA
+R 11000 clavada
+C 11000 La estocada
+C 11005 F(15) a cero
+C 11008 La música de la pelea
+C 11010 Se lanza y se la clava
+C 11020 «¿Crees que me vas a tumbar con esto?»
+C 11030 «¡No puedo sacarla!»
+R 11100 clavada_menu
+C 11100 Dos órdenes
+C 11105 Sobra: la línea de antes ya salta a la misma
+C 11110 Sacarla o concentrarse
+C 11120 A dónde llevan
+C 11130 Sacarla: no sale
+C 11140 «Qué tonto»
+C 11150 «¡Se la está tragando!» Y vuelta al menú
+C 11160 Concentrarse: usa la espada como cable, para meterle el rayo dentro
+C 11170 «¡Vuelve a la oscuridad!»
+C 11180 Azul, y a negro
+R 11500 clavada_corre
+C 11500 Avanza temblando: tres copias por paso, cada una un poco corrida
+C 11510 La segunda
+C 11520 La tercera
+C 11530 El destello
+C 11540 El enemigo con la espada dentro entra por la izquierda
+R 11550 clavada_manos
+C 11550 Las manos en la espada
+C 11560 Y apretando
+
+B 12000 8. LOS TRES PODERES
+R 12000 poderes
+C 12000 El enemigo
+C 12010 Yoshimi
+C 12020 F(15), F(16) y F(17): cuáles se han usado
+C 12030 La misma música
+C 12040 El enemigo, en pie
+C 12050 «Eres duro»
+R 12100 poderes_menu
+C 12100 Cuando se han usado los tres, sigue la historia
+C 12105 Saca el menú
+C 12110 La onda, el rayo y la llama. La espada, no: la tiene clavada
+C 12120 A dónde llevan
+C 12130 La onda
+C 12135 «Qué fuerza tan pobre.» F(15) a 1
+C 12140 La llama
+C 12145 «Fuerza tonta, fuerza tonta.» F(16) a 1. A esta frase y a la 12155 les falta cerrar las comillas
+C 12150 El rayo
+C 12155 «Qué fuerza tan tonta.» F(17) a 1
+C 12200 «La fuerza se usa así. ¡Tierra de la gran destrucción!»
+C 12210 Yoshimi se pone delante
+C 12220 Y recibe el golpe
+C 12230 Guarda dos dibujos suyos en la página 0, para no perderlos al cargar
+
+B 13000 9. LA FURIA
+R 13000 furia
+C 13000 El héroe
+C 13010 El enemigo, ardiendo
+C 13020 Recupera los dos dibujos guardados
+C 13030 Enciende
+C 13040 «¡Yoshimi!»
+C 13050 «¡Desgraciado!»
+C 13060 La máscara
+C 13070 «¡No te lo perdono!» El fondo se vuelve rojo
+C 13080 Y se apaga
+C 13090 El enemigo arde
+C 13100 51 vueltas de fuego
+C 13110 Tres trozos de llamas, cada uno con dos dibujos al azar
+C 13120 El segundo
+C 13130 El tercero
+C 13140 La música se va
+C 13150 Revienta
+R 13500 furia_hueco
+C 13500 Un hueco azul
+R 13510 furia_copia
+C 13510 A la pantalla
+R 13520 furia_corre
+C 13520 Monta a los dos en la página 2: él, con los brazos extendidos
+C 13530 Ella cae despacio, con la luz detrás
+C 13540 La luz se turna con ella
+C 13550 Y él llega desde la derecha
+C 13555 Ella sigue cayendo
+C 13558 Él, otra vez
+C 13560 Y la luz
+C 13570 La cara
+R 13580 furia_ojos
+C 13580 Le brillan los ojos: tres dibujos
+
+B 14000 10. EL FINAL DE LA PELEA
+R 14000 final
+C 14000 Los dos en el suelo
+C 14010 Las luces que se van
+C 14030 Enciende
+C 14040 «He... ganado.» El samurái se separa de él
+C 14045 Un hueco negro
+C 14050 Yoshitaka y Yoshimi, en el suelo
+C 14060 Él levanta la cabeza
+C 14070 Abre los ojos
+C 14080 La mira
+C 14090 La mano
+C 14100 «Yoshimi...»
+C 14110 Se arrastra hacia ella
+C 14130 Las dos manos se acercan en 29 pasos
+C 14140 Hasta que se tocan
+C 14150 «Hermano...» Y al epílogo
+R 14500 final_fondo
+C 14500 Limpia el hueco
+C 14510 Él, caído
+R 14520 final_luz
+C 14520 La luz del samurái sube y sale de él: 89 pasos
+C 14530 La vista la sigue
+C 14540 Tres dibujos que se turnan
+C 14550 Otro paso

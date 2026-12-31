@@ -1,0 +1,206 @@
+# Lo que tienen en comun ACT1 a ACT5 y KZ: de la linea 10 a la 2300, el mismo programa seis veces, con el mismo numero en cada linea. tools/programa.py
+# pone estas notas en las lineas que dicen lo mismo (salvo un espacio o la direccion de los colores); donde cambian, manda la nota del propio programa.
+
+V C0 la opción marcada antes, para borrarle la barra
+V C1 la opción marcada
+V CM cuántas opciones hay
+V CM$() los nombres de las opciones
+V CX columna de la ventana, en casillas de 8 puntos
+V CY fila de la ventana
+V F() los avisos de la partida: qué se ha hecho ya
+V GX columna del dibujo de la letra en la página 0
+V GY su fila
+V HP las veces que se puede huir del samurái; solo la usa ACT1.BAS
+V I cuentas; en los menús, 0 el teclado y 1 el mando
+V I$ el nombre de una opción, según se lee
+V M$ el mensaje que se va a escribir
+V M1$ la letra que toca
+V MC su número en el juego de letras
+V MM cuántas letras faltan
+V MX columna en la que se escribe, de 1 a 23
+V MY renglón, de 1 a 3
+V N nada: STRIG(N) la usa sin haberla puesto, y vale 0, la barra
+V S0 hacia dónde apunta la palanca o los cursores
+V SC la opción elegida
+V SI la entrada gradual de la música; siempre 0
+V SN la música que se pide; 0, silencio
+V W cuánto se espera; en la ventana, hacia dónde va en vertical
+V W1 cuenta de la espera; en la ventana, hacia dónde va en horizontal
+V X2 el punto de la pantalla donde cae la letra
+V Y2 su fila, en puntos
+
+B 10 PREPARAR LA PANTALLA
+C 10 SCREEN 5 con la página 3 a la vista; 300 bytes para cadenas y la memoria de arriba reservada para los colores
+C 20 Página 3, borrada
+C 30 Apaga la pantalla (R#1, bit 6): lo que se prepare no se verá
+C 40 Los errores, a la 800; Control-Stop no hace nada: va a un RETURN
+C 50 Busca el chip de FM y calla lo que sonara
+C 90 A cargar letras y colores
+
+B 200 ESCRIBIR UN MENSAJE
+R 200 mensaje
+C 200 Escribe M$ letra a letra en tres renglones de 23. Dentro van órdenes: 0 borra, 1 cambia de renglón y 2 hace una pausa
+C 210 Empieza arriba a la izquierda
+R 220 mensaje_letra
+C 220 Las que quedan
+C 230 No queda ninguna
+C 240 La primera
+C 245 Las seis que no se dibujan como las demás: las tres órdenes, el espacio, la coma y el punto
+C 248 Una letra normal
+C 250 Un 0: borra los tres renglones
+C 260 Un 1: al renglón de abajo; desde el tercero, hay que subir el texto
+C 270 Un 2: una pausa, que se salta con la barra o el botón
+C 280 Un espacio: al principio de un renglón no cuenta
+C 290 Una coma o un punto nunca abren renglón: vuelven al final del anterior
+C 300 Los dibujos de las letras empiezan en el carácter 64: 32 por fila, de 8 x 16
+C 310 Columna y fila del dibujo. Las dos primeras filas son los kanji de la escena, puestos en el sitio de las letras latinas
+C 315 El resto 0 es la última columna de la fila de antes
+C 318 En puntos; en la pantalla hay un punto de aire entre letras y dos entre renglones
+C 320 Copia la letra desde la página 0, sin su fondo
+C 330 A la columna siguiente, y tras la 23, al otro renglón
+C 335 Tras el tercero, a subir el texto
+C 340 Quita la letra escrita
+C 350 Mira la que viene
+C 360 El dakuten y el handakuten van encima de la que se acaba de poner
+C 380 Apagada: con ella, la barra cortaría el mensaje
+C 390 Otra letra
+C 400 El signo: su dibujo está en el juego como una letra más
+C 410 Vuelve a la columna de la letra anterior
+C 415 La misma cuenta de la última columna
+C 418 El mismo sitio en puntos
+C 420 Lo mezcla con OR, para no borrar la letra que hay debajo
+C 430 Y sigue donde iba
+C 440 Quita dos: la letra y su signo
+C 450 Tras el tercer renglón, a subir
+C 460 Otra letra
+C 470 Sube el texto dos puntos, nueve veces: un renglón entero
+C 480 Limpia el último renglón y sigue escribiendo en él
+
+B 500 ESPERAR
+R 500 espera_o_boton
+C 500 Espera W vueltas; la barra o el botón la cortan
+C 510 Mira los dos mandos en cada vuelta
+C 520 W1 llega a W antes de tiempo si se ha pulsado
+R 530 espera
+C 530 La misma espera, sin poder cortarla
+R 590 nada
+C 590 Aquí viene Control-Stop: se queda como estaba
+
+B 600 LA MUSICA
+R 600 musica
+C 600 Cambia de música: SN dice cuál
+C 610 Apaga la que suena, espera a que se calle y corta
+C 615 Con 0, silencio
+C 630 La nueva
+
+B 800 SI FALLA EL DISCO
+R 800 error_de_disco
+C 800 Cualquier error del BASIC acaba aquí
+C 805 Enciende la pantalla con sus colores, por si estaba apagada
+C 810 70: no hay disco en la unidad
+C 820 53: el fichero no está
+C 830 69: no se puede leer
+C 840 Con los demás no hay arreglo: que el BASIC lo enseñe y pare
+C 850 Pide que se meta el disco
+C 860 Dice que ese disco no es
+C 870 «El disco está roto. No hay nada que hacer», y lo repite para siempre
+C 880 Con la barra, repite la orden que falló
+C 890 Mientras no se pulse, aquí
+
+B 900 MOVER LA VENTANA
+C 900 Con el bloqueo de mayúsculas puesto, los cursores mueven la ventana de órdenes
+C 910 La pinta entera en su sitio
+C 920 Teclado y mando
+C 925 Al quitar las mayúsculas, vuelve al menú
+C 930 Arriba, también en diagonal
+C 940 A la derecha
+C 950 Abajo
+C 960 A la izquierda
+C 963 El otro
+C 965 Nadie la mueve
+C 970 Devuelve el trozo de dibujo que tapaba, guardado en la página 0
+C 975 El sitio nuevo
+C 980 Sin salirse por la izquierda
+C 982 Ni por la derecha: la ventana mide 12 casillas de las 32
+C 984 Ni por abajo
+C 986 Ni por arriba
+C 988 Guarda el dibujo que va a tapar ahora
+C 990 Y mientras sigan puestas, a mirar otra vez
+
+B 1000 CARGAR LO COMUN
+R 1000 prepara
+C 1000 Su comentario dice «ajustes iniciales»
+C 1010 El canal 1, para escribir con PRINT sobre la pantalla gráfica
+C 1040 Las letras y el marco de la ventana, descomprimidos en la página 0
+C 1045 Repite un trozo de fondo liso cinco veces en la página 0: con él se borran las escenas
+C 1055 Página 3 otra vez
+C 1060 Diez opciones y 21 avisos
+C 1070 Aquí hubo algo
+C 1115 Los avisos, a cero, salvo los dos últimos
+C 1120 Todas las variables nombradas de antemano: el BASIC las encuentra antes
+C 1125 Las del texto, igual
+C 1130 R#8 sin el bit 5: el color 0 vuelve a ser transparente. En los listados VDP(9) es el registro 8
+C 1140 Y con el bit 1: sin sprites, que aquí no se usan; el VDP copia más deprisa
+C 1150 A la primera escena
+
+B 1500 EL MENU DE ORDENES
+R 1500 menu
+C 1500 Enseña CM órdenes, leídas de los DATA que se hayan elegido con RESTORE, y devuelve en SC la escogida
+C 1510 Lee los nombres
+C 1520 Se monta en la página 0, que no se ve; marcada, la primera
+C 1530 Un renglón vacío de ventana por cada orden
+C 1535 Y el borde de abajo
+C 1540 Los nombres, con las letras del propio ordenador
+C 1550 Guarda lo que la ventana va a tapar
+C 1560 Y la pone encima
+C 1570 Marca la orden cambiando sus colores con XOR
+C 1575 Con las mayúsculas puestas, a mover la ventana
+C 1580 Primero el teclado
+C 1582 Cursores o palanca
+C 1585 Las mayúsculas, otra vez
+C 1590 Arriba
+C 1600 Abajo
+C 1610 La barra o el botón eligen
+C 1615 Y luego el mando
+C 1620 Sigue mirando
+C 1630 De la primera hacia arriba se pasa a la última
+C 1640 Y al revés
+C 1650 Desmarca la de antes: el mismo XOR la deja como estaba
+C 1660 Y marca la nueva
+C 1670 Elegida: devuelve el dibujo de debajo
+
+B 2000 BORRAR Y APAGAR
+R 2000 borra_escena
+C 2000 Quita la escena de izquierda a derecha, con un barrido
+C 2010 De 8 en 8 puntos
+C 2020 Un bloque de fondo liso cada vez
+C 2030 Hasta el borde
+R 2040 borra_escena_ya
+C 2040 Quita la escena de golpe
+R 2050 borra_texto
+C 2050 Limpia los tres renglones
+R 2100 enciende_pantalla
+C 2100 Un ratito y enciende la pantalla
+R 2110 apaga_pantalla
+C 2110 La apaga: así no se ve cómo se dibuja la siguiente
+
+B 2200 LOS COLORES
+C 2200 Los juegos de colores, 32 bytes cada uno, que se leyeron del disco
+R 2210 colores_1
+C 2210 Pone el primero donde los busca el BASIC, en 0x7680 de la VRAM, y COLOR=RESTORE los manda al VDP
+R 2220 colores_2
+C 2220 El segundo: casi toda la aventura
+R 2230 colores_3
+C 2230 El tercero
+R 2240 colores_4
+C 2240 El cuarto
+R 2250 colores_5
+C 2250 El quinto
+R 2260 colores_6
+C 2260 El sexto
+R 2270 colores_7
+C 2270 El séptimo
+R 2280 colores_8
+C 2280 El octavo
+R 2290 colores_9
+C 2290 El noveno, el de los rótulos

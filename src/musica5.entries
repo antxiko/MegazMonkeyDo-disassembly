@@ -1,0 +1,60 @@
+0x421F   # el gancho de la interrupcion (0x4010)
+0x401A   # las ordenes CALL: cabecera y tabla de 0x404D
+0x40D7   # las ordenes CALL: cabecera y tabla de 0x404D
+0x4185   # las ordenes CALL: cabecera y tabla de 0x404D
+0x411B   # las ordenes CALL: cabecera y tabla de 0x404D
+0x4114   # las ordenes CALL: cabecera y tabla de 0x404D
+0x408F   # las ordenes CALL: cabecera y tabla de 0x404D
+0x4096   # las ordenes CALL: cabecera y tabla de 0x404D
+0x450E   # las ordenes CALL: cabecera y tabla de 0x404D
+0x4697   # las ordenes CALL: cabecera y tabla de 0x404D
+0x481B   # las ordenes CALL: cabecera y tabla de 0x404D
+0x4E46   # orden 0x80 de las partituras (tabla de 0x4DEE)
+0x4E4D   # orden 0x81 de las partituras (tabla de 0x4DEE)
+0x4E6A   # orden 0x82 de las partituras (tabla de 0x4DEE)
+0x4E74   # orden 0x83 de las partituras (tabla de 0x4DEE)
+0x4E7C   # orden 0x84 de las partituras (tabla de 0x4DEE)
+0x4F67   # orden 0x85 de las partituras (tabla de 0x4DEE)
+0x4E64   # orden 0x86 de las partituras (tabla de 0x4DEE)
+0x4ED3   # orden 0x87 de las partituras (tabla de 0x4DEE)
+0x4E78   # orden 0x88 de las partituras (tabla de 0x4DEE)
+0x4E90   # orden 0x89 de las partituras (tabla de 0x4DEE)
+0x4EBD   # orden 0x8A de las partituras (tabla de 0x4DEE)
+0x4ED7   # orden 0x8B de las partituras (tabla de 0x4DEE)
+0x4E4B   # orden 0x8C de las partituras (tabla de 0x4DEE)
+0x4EA0   # orden 0x8D de las partituras (tabla de 0x4DEE)
+0x4EA9   # orden 0x8E de las partituras (tabla de 0x4DEE)
+0x4EAD   # orden 0x8F de las partituras (tabla de 0x4DEE)
+0x4EB9   # orden 0x90 de las partituras (tabla de 0x4DEE)
+0x4EE7   # orden 0x91 de las partituras (tabla de 0x4DEE)
+0x501F   # orden 0x92 de las partituras (tabla de 0x4DEE)
+0x4F00   # orden 0x93 de las partituras (tabla de 0x4DEE)
+0x4F25   # orden 0x94 de las partituras (tabla de 0x4DEE)
+0x4F41   # orden 0x95 de las partituras (tabla de 0x4DEE)
+0x4F71   # orden 0x96 de las partituras (tabla de 0x4DEE)
+0x5002   # orden 0x97 de las partituras (tabla de 0x4DEE)
+0x4F93   # orden 0x98 de las partituras (tabla de 0x4DEE)
+0x4F75   # orden 0x99 de las partituras (tabla de 0x4DEE)
+0x4F7F   # orden 0x9A de las partituras (tabla de 0x4DEE)
+0x4F8C   # orden 0x9B de las partituras (tabla de 0x4DEE)
+0x4EED   # orden 0x9C de las partituras (tabla de 0x4DEE)
+0x4F97   # orden 0x9D de las partituras (tabla de 0x4DEE)
+0x4F4A   # orden 0x9E de las partituras (tabla de 0x4DEE)
+0x4F9B   # orden 0x9F de las partituras (tabla de 0x4DEE)
+0x5009   # orden 0xA0 de las partituras (tabla de 0x4DEE)
+0x4F53   # orden 0xA1 de las partituras (tabla de 0x4DEE)
+0x4F5D   # orden 0xA2 de las partituras (tabla de 0x4DEE)
+0x5063   # orden 0xA3 de las partituras (tabla de 0x4DEE)
+0x506E   # orden 0xA4 de las partituras (tabla de 0x4DEE)
+0x5072   # orden 0xA5 de las partituras (tabla de 0x4DEE)
+0x507D   # orden 0xA6 de las partituras (tabla de 0x4DEE)
+0x5086   # orden 0xA7 de las partituras (tabla de 0x4DEE)
+0x508E   # orden 0xA8 de las partituras (tabla de 0x4DEE)
+0x5098   # orden 0xA9 de las partituras (tabla de 0x4DEE)
+0x5CC5   # orden 0xAA de las partituras (tabla de 0x4DEE)
+0x432C   # tabla de saltos de _FO: quien la llame desde el codigo maquina
+0x432F   # tabla de saltos de _FI
+0x4367   # _FO lo pone en H.TIMI
+0x43E2   # _FI lo pone en H.TIMI
+0x442B   # pasa los colores al VDP
+0x5CDE   # guarda_musica: orden 0xAB, la 44, que ninguna partitura usa

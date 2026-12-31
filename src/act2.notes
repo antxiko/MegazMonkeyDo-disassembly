@@ -1,0 +1,534 @@
+# ACT2.BAS: la casa, la escuela, el parque y las tiendas. Se puede ir de un sitio a otro. Lo comun con los demas actos, en src/comun.notes.
+#   F(0) el sitio en el que se esta        F(1) la hermana ha hablado     F(2) el samurai ha dado la espada    F(3) se ha ido a clase
+#   F(4) el perro, vencido                 F(5) visto lo de la biblioteca F(6) el ninio del parque              F(7) el mechero
+#   F(8) el petardo                        F(9) la escopeta de aire       F(15) a F(18) cosas de cada escena
+
+V GX columna de la letra
+V I2 1 al volver de la biblioteca: no hay que empezar el acto
+V J cuentas
+V X cuál de los dibujos del pájaro toca
+V HP nada: aquí nadie la mira
+
+C 10 SCREEN 5 con la página 3 a la vista; la memoria desde D600, para los colores de A2.PLL
+C 100 A cargar los dibujos
+C 1052 Los nueve juegos de colores; pone el tercero
+C 1054 Los kanji del cuarto
+C 1080 Los avisos vienen de la VRAM, en 0x7000 de la página 0: ahí los dejan KZ.BAS y este mismo programa al cambiar de uno a otro
+C 1090 Si F(5) vale 1 se viene de la biblioteca: los avisos valen
+C 1150 Si se empieza el acto, a la primera escena
+C 1160 Si no, otra vez los dibujos: él y su cuarto
+C 1170 Y los sitios
+C 1180 Y sale en la escuela, con los avisos puestos
+
+B 4000 LOS DIBUJOS DEL ACTO
+C 4000 Él en su cuarto
+C 4010 El parque, las tiendas, la puerta de la hermana, los edificios y la escuela
+
+B 5000 EL CUARTO
+R 5000 cuarto
+C 5000 Sitio 1. F(15), cuánto se ha escuchado; F(16), si ya se ha pensado
+C 5030 Lo dibuja a oscuras
+C 5040 Y lo enciende
+R 5100 cuarto_menu
+C 5100 Mirar, escuchar, quedarse quieto, irse
+C 5110 Sus nombres
+C 5120 A dónde lleva cada una
+C 5130 Mirar
+C 5140 Alrededor o la pared
+C 5150 Sus nombres
+C 5160 A dónde llevan
+C 5170 Un cuarto a oscuras
+C 5180 Al otro lado está el de la hermana
+C 5190 Escuchar
+C 5200 Cada vez se oye algo distinto
+C 5210 Las voces de sus padres, en el piso de abajo
+C 5220 Su madre, a punto de llorar
+C 5230 La discusión: «¿Por qué? ¿Por qué Yoshitaka también...?»
+C 5232 El padre: «Cálmate»
+C 5234 La madre: «Pero es que Yoshimi también está así...»
+C 5236 El padre: «No digas eso, que eres su madre»
+C 5238 La madre: «Pero ver un samurái no es normal»
+C 5240 Y le echa la culpa a la familia de él. Las seis frases van seguidas
+C 5250 Del padre solo se oye que le tiembla la voz
+C 5260 Y la madre sigue llorando
+C 5270 Él se tapa los oídos
+C 5280 Y se sigue oyendo
+C 5290 Quedarse quieto
+C 5300 La segunda vez puede pasar algo
+C 5310 Se pregunta qué le está pasando
+C 5320 Si la hermana ya ha hablado y aún no hay espada, sale el samurái
+C 5330 A negro
+C 5340 El samurái en llamas, la espada y las caras
+C 5350 El plano se desplaza, los ojos se mueven y aparece él, con su música
+C 5360 «¿Otra vez tú? Desaparece. Y si no, mátame. Ya me da igual.»
+
+B 5500 EL CUARTO: SUS DIBUJOS
+C 5500 Las rutinas del cuarto
+R 5510 cuarto_dibuja
+C 5510 La habitación y él delante
+R 5520 cuarto_mueve
+C 5520 La habitación se desplaza 64 puntos y él solo 16: parece que hay fondo
+R 5530 cuarto_llama
+C 5530 Una llama, con ruido
+C 5540 Más alta
+C 5550 Tres dibujos más: la figura dentro de la luz
+C 5560 Y el samurái en la oscuridad
+R 5570 cuarto_luces
+C 5570 Dos puntos de luz caen a la vez por la pared
+C 5580 El segundo
+R 5590 cuarto_cara
+C 5590 Él entra desde la derecha
+C 5600 Y enfrente, la máscara
+
+B 6000 EL SAMURAI EN EL CUARTO
+R 6000 aparece
+C 6000 F(15), cuánto se ha hablado
+R 6100 aparece_menu
+C 6100 Mirar, hablar, concentrarse
+C 6110 Sus nombres
+C 6120 Las dos primeras hacen lo mismo
+C 6130 Mirar y hablar
+C 6140 Con la espada dada: le explica que donde haya tres pilares en triángulo se puede levantar una barrera. Hace falta en el acto 3
+C 6150 Lo que toca decir
+C 6160 «No debes morir. No estás loco: ese es tu poder»
+C 6170 Se ven las caras
+C 6180 «¿Mi poder?» «Cuando sea fuerte, llámame»
+C 6190 Que se concentre
+C 6200 Concentrarse
+C 6210 Antes de hablar dos veces, no pasa nada; con la espada, tampoco
+C 6220 «Hasta entonces, protégete con esto»
+C 6230 La espada Sohaken: por ahora no puede mandarle más. F(2) a 1
+C 6500 Sus dibujos
+R 6510 aparece_espada
+C 6510 La espada se abre desde el centro, y luego su nombre, 壮破剣
+
+B 7000 A DONDE IR
+R 7000 elige_sitio
+C 7000 «transe», pone en el programa
+C 7010 Borra la escena
+C 7100 Seis sitios
+C 7110 Su cuarto, el de la hermana, la escuela, el parque, las tiendas, los edificios
+C 7120 Pantalla apagada y a cada uno
+C 7130 Su cuarto. Si ya se está ahí no hay que volver a leer los kanji del disco
+C 7140 El de la hermana: además, el ruido de llamar a la puerta
+R 7150 va_a_la_escuela
+C 7150 La escuela
+C 7160 El parque
+C 7170 Las tiendas
+C 7180 Los edificios
+
+B 8000 LA PUERTA DE LA HERMANA
+R 8000 puerta
+C 8000 Sitio 2. F(15), si está abierta; F(16), si ya ha llamado
+C 8010 La puerta, con su cartel: «Yoshimi»
+C 8020 La enciende
+R 8100 puerta_menu
+C 8100 Entrar, abrir, llamar, llamarla, irse
+C 8110 Sus nombres
+C 8120 Irse va directo a elegir sitio
+C 8130 Entrar
+C 8140 Cerrada, se da con la cabeza
+C 8145 Después de hablar con ella, la deja tranquila
+C 8150 Adentro
+C 8160 Abrir
+C 8170 Está cerrada mientras no se haya ido a clase. El juego no lo dice en ningún sitio
+C 8180 Ahora sí se abre. F(15) a 1
+C 8190 Llamar a la puerta
+C 8195 Si ya ha hablado con ella, la deja tranquila
+C 8200 De la segunda vez en adelante, tres golpes; nadie contesta
+C 8210 La primera, dos golpes
+C 8220 Él se siente inútil
+C 8230 Hace siete años que ella no habla con nadie
+C 8240 Llamarla por su nombre
+C 8245 Lo mismo: la deja tranquila
+C 8250 «Yoshimi, ¿me abres?»
+C 8255 No contesta
+C 8260 Si ya se puede abrir, ni una palabra más
+C 8270 Vive encerrada
+C 8500 Su dibujo
+R 8510 puerta_dibuja
+C 8510 La puerta
+
+B 9000 LA HERMANA
+R 9000 hermana
+C 9000 F(15), cuánto se le ha contado
+C 9010 Pantalla apagada
+C 9020 Ella en la ventana, los dos abrazados y el periquito volando
+C 9030 Los colores: el octavo juego
+C 9040 Con su música
+C 9050 No habla con nadie
+C 9060 Desde los seis años
+C 9070 Algo la asustó. El periquito vuela hasta ella
+C 9080 Y se le posa en la mano
+R 9100 hermana_menu
+C 9100 Hablar, mirar, pensar
+C 9110 Sus nombres
+C 9120 A dónde lleva cada una
+C 9130 Mirar
+C 9140 A ella, al periquito o alrededor
+C 9150 Sus nombres
+C 9160 A dónde llevan
+C 9170 Silencio
+C 9180 Una cama y poco más
+C 9190 El periquito lo encontró herido ella, con cinco años
+C 9200 Se curó enseguida: otra pista de lo que ella sabe hacer, que se explica en el epílogo
+C 9210 Pensar
+C 9220 Se siente inútil
+C 9230 Hablar
+C 9240 Lo que toca
+C 9250 La primera: «¿Puedo contarte una tontería?»
+C 9260 Silencio
+C 9270 «¿Me habré vuelto loco?»
+C 9280 Silencio. F(15) a 1
+C 9290 La segunda: «He visto un samurái»
+C 9300 Silencio
+C 9310 «¿Tú qué crees?»
+C 9320 Ella dice que no con la cabeza y llora. F(15) a 2
+C 9330 La tercera: «No me digas que...»
+C 9340 Ella también los ve, y por eso dejó de hablar
+C 9350 «Tengo... miedo...»
+C 9360 La primera vez en siete años. F(15) a 3
+C 9370 La cuarta: «Tranquila»
+C 9380 F(1) a 1: ya puede salir el samurái en el cuarto. Vuelve a la puerta
+
+B 9500 LA HERMANA: SUS DIBUJOS
+C 9500 Las rutinas del cuarto de ella
+R 9510 hermana_ventana
+C 9510 Ella en la ventana
+R 9520 hermana_caras
+C 9520 Las dos caras
+R 9530 hermana_abraza
+C 9530 Él se agacha
+C 9540 La abraza: dos dibujos
+R 9550 hermana_pajaro
+C 9550 El periquito cruza la habitación en quince pasos
+C 9570 Tres dibujos de las alas, que se turnan
+C 9600 A la pantalla
+C 9610 El dibujo siguiente
+C 9620 Otro paso
+R 9650 hermana_posa
+C 9650 Y vuelve bajando: 29 pasos
+C 9670 Otros cuatro dibujos
+C 9710 A la pantalla
+C 9720 El siguiente
+C 9730 Otro paso
+C 9740 Frena
+C 9750 Se posa, en tres dibujos
+C 9760 Pliega las alas, con su ruido: el único sitio donde suena
+C 9770 Y se queda
+R 9800 hermana_fondo
+C 9800 El fondo limpio, en la página 0
+R 9810 hermana_copia
+C 9810 Lo montado, a la pantalla
+
+B 10000 LA ESCUELA
+R 10000 escuela
+C 10000 Sitio 3. F(15), si ya se ha mirado
+C 10010 El edificio, con el cielo rojo
+C 10020 Lo enciende
+R 10100 escuela_menu
+C 10100 Mirar o moverse
+C 10110 Sus nombres
+C 10120 A dónde llevan
+C 10130 Moverse
+C 10140 Tres sitios
+C 10150 El aula, la biblioteca u otro lugar
+C 10160 El tercero, a elegir sitio
+C 10180 El aula, con sus dibujos
+C 10190 La biblioteca
+C 10200 Mirar
+C 10210 La segunda vez: de repente oscurece
+C 10220 La primera: un colegio enorme, con secundaria y bachillerato juntos
+
+B 10230 EL AULA
+R 10230 aula
+C 10230 F(3) a 1 solo con entrar: con eso ya se abre la puerta de la hermana y sale el niño del parque
+C 10240 Los compañeros
+C 10250 La enciende
+R 10260 aula_menu
+C 10260 Mirar, hablar, salir
+C 10270 Sus nombres
+C 10280 A dónde llevan
+C 10290 Mirar: lo que cuchichean de él
+C 10300 Después de lo de la biblioteca, dicen otra cosa
+C 10310 «Creo que está un poco...»
+C 10320 «A ver si le da otra vez.» F(15) a 1
+C 10330 «Qué asco»
+C 10340 Después: la segunda vez se salta las dos primeras frases
+C 10350 «Dicen que llamó monstruo a Tatsuma.» El rubio de la biblioteca, seguramente
+C 10360 «No se lo perdono»
+C 10370 «Que lo lleven al psiquiátrico»
+C 10380 «En esa familia están todos mal»
+C 10390 Hablar: con Osawa
+C 10400 Cada vez, algo distinto
+C 10410 No le mira a los ojos
+C 10420 «¿Qué te he hecho? No me mires así»
+C 10430 «¡Que no me mires!»
+C 10440 «Oye, Osawa»
+C 10445 Hace como que no oye
+C 10450 Salir: otra vez la escuela por fuera
+C 10500 Los dibujos de la escuela y el aula
+R 10510 escuela_dibuja
+C 10510 El edificio
+R 10520 aula_dibuja
+C 10520 El aula vacía y los compañeros encima
+R 10530 aula_ojo
+C 10530 Un ojo, de reojo
+R 10540 aula_oreja
+C 10540 Una boca al oído
+R 10550 aula_boca
+C 10550 Y otra boca
+
+B 11000 EL PARQUE
+R 11000 parque
+C 11000 Sitio 4. F(15), por dónde va; F(16), si el niño le ha mirado; F(17), si le ha hablado; F(18), si hay otros dibujos cargados
+C 11010 El parque vacío
+C 11020 Lo enciende
+R 11100 parque_menu
+C 11100 Hablar solo se ofrece si hay niño y le ha mirado
+C 11105 Lee los nombres
+C 11110 Mirar, moverse, hablar
+C 11120 Moverse, a la 11420
+C 11130 Mirar
+C 11140 Al niño, cuando ya se le ha visto
+C 11145 Lee los nombres
+C 11150 Alrededor o al niño
+C 11160 A dónde llevan
+C 11170 Nadie: si aún no se ha ido a clase o si el niño ya se fue
+C 11172 Si ya se le ha visto, solo la frase
+C 11175 Cambia de dibujos: el cajón de arena de cerca
+C 11180 Un niño que juega. F(15) a 1
+C 11190 El niño le mira y se ríe. F(16) a 1: ya se le puede hablar
+C 11200 Hablar
+C 11210 La segunda vez, ofrecerse
+C 11220 «¿Qué haces?»
+C 11230 «Una base secreta»; habla como un niño muy pequeño
+C 11240 «¿Te ayudo?»
+C 11250 «¿Lo harás bien?»
+C 11260 «Claro»
+C 11270 «Entonces...» y desaparece
+R 11280 parque_menu_2
+C 11280 Huir solo se ofrece cuando el niño ya ha hablado desde arriba
+C 11290 Lee los nombres
+C 11300 Mirar, hablar, huir
+C 11310 A dónde llevan
+C 11315 Con el niño encima, mirar es escucharle
+C 11320 Cuatro sitios donde mirar
+C 11330 La arena, la izquierda, la derecha, arriba
+C 11340 A dónde llevan
+C 11350 Ha desaparecido
+C 11360 A la izquierda, no
+C 11370 A la derecha, tampoco
+C 11380 Arriba: se le echa encima desde el cielo. F(15) a 4
+C 11390 «¿Quieres morir?» F(15) a 5: ya se puede huir
+C 11400 Si aún no se le ha visto: «¿Dónde se ha metido?»
+C 11410 Huye. F(6) a 1
+C 11420 Si había otros dibujos, vuelve a cargar los de antes; y a elegir sitio
+C 11500 Los dibujos del parque
+R 11510 parque_dibuja
+C 11510 El parque entero
+R 11520 parque_arena
+C 11520 El cajón de arena de cerca
+R 11525 parque_nino
+C 11525 El niño, agachado
+R 11530 parque_juega
+C 11530 Juega: dos dibujos, once veces
+R 11540 parque_izquierda
+C 11540 A la izquierda
+R 11550 parque_derecha
+C 11550 A la derecha
+R 11560 parque_arriba
+C 11560 El niño, cayendo del cielo
+
+B 12000 LAS TIENDAS
+R 12000 tiendas
+C 12000 Sitio 5. F(15) y F(16), si se ha visto el mechero; F(17), si ha pedido el petardo
+C 12010 La galería comercial
+C 12020 La enciende
+R 12100 tiendas_menu
+C 12100 Tres órdenes
+C 12105 Lee los nombres
+C 12110 Mirar, coger, moverse
+C 12120 A dónde llevan
+C 12130 Mirar
+C 12140 La segunda vez se mira al suelo
+C 12150 Tiendas antiguas donde hay de todo
+C 12160 Con el mechero cogido, mirar al suelo solo deprime
+C 12170 Hay un mechero en el suelo. F(16) a 1
+C 12180 Coger
+C 12190 Si no lo ha visto o ya lo tiene, nada que coger
+C 12200 El mechero. F(7) a 1
+C 12210 Moverse
+C 12215 Con el mechero, el petardo y la escopeta, sale el perro. Solo una vez
+C 12230 Lee los nombres
+C 12240 La tienda de armas de juguete, la de fuegos artificiales, otro lugar
+C 12250 A dónde llevan
+C 12260 La de armas
+C 12270 El dependiente acaricia una pistola de imitación
+R 12280 tiendas_armas
+C 12280 Vale CM=3 de antes
+C 12290 Hablar, comprar, salir
+C 12300 A dónde llevan
+C 12310 «Bienvenido», con acento de Osaka
+C 12320 Con la escopeta ya comprada, le ofrece más
+C 12330 Compra una escopeta de aire. F(9) a 1. No hay dinero en el juego
+C 12500 Su dibujo
+R 12510 tiendas_dibuja
+C 12510 La galería
+C 12600 La de fuegos artificiales
+C 12610 Un señor que los fabrica
+R 12620 tiendas_fuegos
+C 12620 Lee los nombres
+C 12630 Hablar, comprar, salir
+C 12640 A dónde llevan
+C 12650 «¿Quería algo?», en dialecto de Hiroshima, de donde era Compile
+C 12660 Con el petardo o sin él
+C 12670 La primera vez: no está en venta. F(17) a 1
+C 12680 Insistiendo, le regala uno pequeño. F(8) a 1
+C 12690 «¿Algo más?»
+C 12700 Sale de la tienda
+
+B 13000 EL PERRO
+R 13000 perro
+C 13000 F(15), si le ha abierto la boca con el petardo encendido; F(16): 1, el mechero encendido; 2, el petardo
+C 13002 El perro y ella
+C 13005 El ladrido
+C 13010 La mujer del pelo gris con su dóberman
+C 13020 Lo enciende
+C 13030 «A ese Yoshitaka hay que matarlo ya»
+C 13040 «Vamos, Death Hopper»; el perro abre la boca
+C 13050 «El niño te espera. ¡Acaba con él!» y ladra
+C 13060 «¿Eh?» y la cabeza del perro asoma
+C 13070 «¡Un dóberman!» Se ven los ojos de uno y la boca del otro
+R 13100 perro_menu
+C 13100 Cinco órdenes; todas acaban igual
+C 13105 Lee los nombres
+C 13110 Mirar, hablar, usar, dar una patada, huir
+C 13120 A dónde llevan
+C 13130 «¿Quéee?»
+C 13135 «Vamos a hablar tranquilaaaaaah»
+C 13140 Usar: dos cosas
+C 13150 El mechero o la escopeta
+C 13160 A dónde llevan
+C 13170 Enciende el mechero, y nada
+C 13180 El perro muerde la escopeta. Es lo único que se puede hacer con ella
+C 13185 Se cae y se da en la cabeza
+C 13190 Escribe lo que toque, y el perro salta
+C 13200 Le da una patada y le muerde el brazo
+C 13210 El perro corre más
+C 13230 El perro encima
+C 13240 El dibujo con los dos en el suelo
+R 13250 perro_encima
+C 13250 Cuatro órdenes
+C 13260 Abrirle la boca, patada, usar, huir
+C 13270 Solo la patada saca de aquí
+C 13280 Con lo demás, «¡maldita sea!»
+C 13290 El brazo no se le mueve
+C 13300 Huir: no hay manera
+C 13305 El perro pesa demasiado. Vuelve al menú con GOSUB en vez de GOTO: cada intento deja una vuelta pendiente en la pila
+C 13310 La patada
+C 13315 «¡Suéltame!»
+C 13320 Otra vez los ojos y la boca
+C 13322 El perro vuelve a saltar
+C 13324 Y otra vez encima
+R 13330 perro_final
+C 13330 Meterle algo solo se ofrece con la boca abierta y el petardo encendido
+C 13335 Lee los nombres
+C 13340 Abrirle la boca, usar, huir, metérselo
+C 13350 A dónde llevan
+C 13360 Abrir sin nada encendido: no sabe qué, le muerde y vuelve a la 13250
+C 13370 Le abre la boca a la fuerza. Con el petardo encendido, F(15) a 1
+C 13380 Huir
+C 13390 Tampoco: el mismo GOSUB que la 13305
+C 13400 «¡Te voy a meter el petardo por la boca!» Explosión
+C 13410 Lo que queda del perro
+C 13420 Se va de las tiendas. F(4) a 1
+C 13450 Repone los dibujos y a elegir sitio
+C 13460 Usar. El RESTORE dice 13370, que no tiene DATA; funciona porque los primeros que hay detrás son los de la 13470
+C 13470 El mechero o el petardo
+C 13480 A dónde llevan
+C 13490 Enciende el mechero. F(16) a 1
+C 13492 Si ya lo estaba, se apaga
+C 13493 Con el petardo encendido: «ya está encendido»
+C 13494 Enciende el petardo. F(16) a 2
+C 13496 Sin fuego: no hay tiempo de pensar cómo
+C 13498 Grita y vuelve a la 13250, también con GOSUB
+
+B 13500 EL PERRO: SUS DIBUJOS
+C 13500 Las rutinas del perro
+R 13510 perro_duena
+C 13510 Ella con el perro al lado
+R 13520 perro_boca
+C 13520 El perro abre y cierra la boca, dos veces
+R 13530 perro_cabeza
+C 13530 La cabeza del perro, sola
+R 13540 perro_ojos
+C 13540 Los ojos de él. Con las mayúsculas puestas, en vez de los ojos sale una cara de tebeo llorando: una broma escondida
+C 13550 Y debajo, el morro del perro
+R 13560 perro_verde
+C 13560 Un hueco en la página 0
+R 13570 perro_salta
+C 13570 El morro pasa hacia la derecha en cuatro golpes. El primero
+C 13580 El segundo
+C 13590 El tercero
+C 13592 Ya casi fuera
+C 13595 Se ha ido
+R 13600 perro_copia
+C 13600 El hueco, a la pantalla
+R 13610 perro_muerde
+C 13610 El perro mordiéndole el brazo
+R 13620 perro_abre
+C 13620 Las dos manos le abren la boca: dos dibujos, siete veces
+C 13630 El otro
+R 13640 perro_muerto
+C 13640 El perro reventado
+
+B 14000 LOS EDIFICIOS
+R 14000 edificios
+C 14000 Aquí F(0) se queda en 6, que es también el número de los edificios
+C 14005 Con la espada, la biblioteca y el niño vistos, al acto 3
+C 14010 La ciudad desde arriba
+C 14020 La enciende
+R 14100 edificios_menu
+C 14100 Dos órdenes
+C 14105 Lee los nombres
+C 14110 Mirar o moverse
+C 14120 A dónde llevan
+C 14130 Muchos rascacielos. Todavía no hay nada que hacer
+C 14200 Cambia de motor y al acto 3
+C 14510 Su dibujo
+R 14510 edificios_dibuja
+C 14520 La ciudad
+
+B 15000 LA BIBLIOTECA
+R 15000 biblioteca
+C 15000 F(15), si se ha visto el libro; F(16), si se ha cogido
+C 15002 Los dibujos de la biblioteca
+C 15005 Con la espada y el perro vencido, la primera vez que se entra sigue en otro programa
+C 15008 Deja los diez avisos en la VRAM, donde RUN no los borra, y ejecuta KZ.BAS
+C 15010 La biblioteca
+C 15020 La enciende
+R 15100 biblioteca_menu
+C 15100 Tres órdenes
+C 15105 Lee los nombres
+C 15110 Mirar, coger, salir
+C 15120 A dónde llevan
+C 15130 Mirar
+C 15140 El libro se ofrece si se ha cogido
+C 15150 Lee los nombres
+C 15160 Alrededor, la estantería, el libro
+C 15170 A dónde llevan
+C 15180 Muchos libros
+C 15190 La estantería
+C 15195 Después de lo de la biblioteca, el libro ya no está
+C 15200 «La leyenda del samurái» llama la atención. F(15) a 1
+C 15210 Lo hojea: nada importante. En KZ.BAS, el mismo libro está en blanco
+C 15220 Lo coge. F(16) a 1
+C 15230 Aún no ha visto ninguno
+C 15240 Al salir, lo deja en su sitio
+C 15250 A la escuela
+C 15500 Sus dibujos
+R 15510 biblioteca_dibuja
+C 15510 La sala
+R 15520 biblioteca_libro
+C 15520 El lomo del libro

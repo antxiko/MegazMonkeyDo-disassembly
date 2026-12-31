@@ -1,0 +1,284 @@
+# ACT3.BAS: el nino entre los edificios y la casa llena de demonios. Lo comun con los demas actos, en src/comun.notes.
+
+V J cuentas
+V X cuál de los tres dibujos toca
+V Y hasta qué fila del demonio se copia, para que no se salga del hueco
+V HP nada: aquí nadie la mira
+
+C 10 SCREEN 5 con la página 3 a la vista; la memoria desde D600, para los colores de A2.PLL
+C 100 A cargar los dibujos
+C 1052 Los nueve juegos de colores; pone el tercero
+C 1054 Los kanji de la calle
+
+B 4000 LOS DIBUJOS Y LAS VOCES
+C 4000 El niño, el monstruo y los edificios
+C 4010 Los ojos y los rayos
+C 4015 La explosión no cabe en la memoria con lo otro: se carga y se guarda por debajo de la parte visible de la VRAM
+C 4020 Y el grito, que se queda en la memoria
+
+B 5000 1. EL NIÑO
+R 5000 calle
+C 5000 F(15) y F(16), a cero
+C 5030 El edificio de la izquierda
+C 5040 Lo enciende
+R 5100 calle_menu
+C 5100 Mirar o moverse
+C 5110 Sus nombres
+C 5120 A dónde llevan
+C 5130 El de la derecha
+C 5140 «Tú eres el del parque»
+C 5150 «Pobre, vas a morir»
+C 5160 Un grito grabado, más lento de lo normal; el niño desaparece y en su sitio crece un monstruo
+C 5170 Moverse: hay algo ahí
+C 5500 Los dibujos de la calle
+R 5510 calle_izquierda
+C 5510 El edificio de la izquierda
+R 5520 calle_derecha
+C 5520 El de la derecha
+R 5530 calle_hueco
+C 5530 Un hueco azul en la página 0
+R 5540 calle_copia
+C 5540 El hueco, a la pantalla
+R 5550 calle_nino
+C 5550 El niño
+R 5560 calle_nino_va
+C 5560 Baja mientras se le quitan filas: desaparece por abajo
+R 5570 calle_monstruo_viene
+C 5570 El monstruo sube igual
+
+B 6000 2. EL MONSTRUO
+R 6000 monstruo
+C 6000 F(15), cuántas veces se ha huido; F(16), si ya ha disparado aquí
+R 6100 monstruo_menu
+C 6100 Mirar, concentrarse, huir
+C 6110 Sus nombres
+C 6120 A dónde llevan
+C 6130 Este ON no sirve: lleva a la línea de debajo
+C 6140 Los dos edificios; si ya ha disparado, «¡los edificios!»
+C 6145 A los lados, rascacielos
+C 6150 Tampoco sirve
+C 6160 Huir hacia el norte. A la segunda, el sitio de los tres edificios
+C 6170 Un callejón sin salida, que no llega a salir: no hay ningún salto que venga aquí
+C 6180 Concentrarse: el monstruo sale y dispara; falla y derriba los edificios
+C 6500 Los dibujos del monstruo
+R 6510 monstruo_dibuja
+C 6510 Con los brazos levantados
+R 6520 monstruo_dispara
+C 6520 Y disparando
+C 6530 Un fogonazo
+R 6540 monstruo_derrumba
+C 6540 Los dos edificios se hunden en 64 pasos
+C 6550 El de la izquierda, con una nube de polvo de tres dibujos
+C 6560 El de la derecha
+C 6570 Los dos a la vez a la pantalla
+
+B 7000 3. LOS TRES EDIFICIOS
+R 7000 pilares
+C 7000 F(15), cuánto se ha entendido; 4, ya se puede usar la barrera
+C 7010 Tres edificios: los tres pilares de los que habló el samurái
+R 7100 pilares_menu
+C 7100 Mirar, concentrarse, huir
+C 7110 Sus nombres
+C 7120 A dónde llevan
+C 7130 Mirar, según las veces
+C 7140 La primera: hay uno delante y dos a los lados
+C 7150 La segunda: el monstruo ataca
+C 7160 La tercera: se acuerda. «Con tres pilares se puede levantar una barrera»
+C 7170 Huir: no hay salida. Llama al menú con GOSUB: si se sale de él por mirar, la llamada queda pendiente
+C 7180 La cuarta: sus ojos van de un edificio a otro
+C 7185 «¡Es aquí!» F(15) a 4
+C 7190 Concentrarse: hace falta haberlo entendido
+C 7200 Si no, no pasa nada
+C 7210 «¡Barrera de la bala maligna!»
+C 7220 Tres fogonazos, y a negro
+C 7230 El rayo cae sobre el monstruo; trae la explosión de la VRAM y la toca
+C 7240 Los dos dibujos se turnan, y otra explosión
+C 7250 «He... ganado»
+C 7260 «¿De dónde ha salido esta espada?»
+C 7270 «Yoshitaka, vuelve deprisa a casa»
+C 7280 Es la voz del samurái
+C 7290 A la casa
+C 7500 Los dibujos de los pilares
+R 7510 pilares_centro
+C 7510 El edificio del medio
+R 7520 pilares_ojos
+C 7520 Los ojos, de frente
+C 7530 Y mirando a los lados, tres veces
+R 7540 pilares_espada
+C 7540 Él con la espada
+
+B 8000 4. LA CALLE DE SU CASA
+R 8000 casa
+C 8000 Él con la espada
+C 8010 La casa y los demonios
+C 8015 Los kanji de la casa
+C 8020 El ruido de los demonios
+C 8030 F(15), si se ha concentrado
+C 8040 La casa
+C 8050 La enciende
+R 8100 casa_menu
+C 8100 Mirar o moverse
+C 8110 Sus nombres
+C 8120 A dónde llevan
+C 8130 «¿Qué habrá pasado?»
+C 8140 Moverse: los demonios le caen encima
+R 8200 casa_lucha
+C 8200 Cortar o concentrarse
+C 8210 Sus nombres
+C 8220 A dónde llevan
+C 8230 Cortar sin concentrarse: le dan. No quita nada: se puede repetir
+C 8235 Con F(15) a 1, los corta
+C 8240 «¡Kihado! ¡Sohaken!» F(15) a 1
+C 8250 No tiene tiempo para ellos: adentro
+C 8500 Los dibujos de la casa
+R 8510 casa_dibuja
+C 8510 La casa
+R 8520 casa_caen
+C 8520 49 vueltas con las rayas del fondo
+C 8530 El primer demonio, el doble de deprisa. Y corta el dibujo si ya casi ha salido
+C 8540 El segundo
+C 8550 El tercero, despacio
+C 8560 Y él sube desde abajo
+C 8570 A la pantalla
+R 8580 casa_hueco
+C 8580 Un hueco azul
+R 8585 casa_copia
+C 8585 A la pantalla
+R 8590 casa_espada
+C 8590 Él, con la espada en alto
+R 8600 casa_herido
+C 8600 Dos golpes con dos fogonazos
+R 8610 casa_hueco_2
+C 8610 Otro hueco, más ancho
+R 8615 casa_copia_2
+C 8615 A la pantalla
+R 8620 casa_corta
+C 8620 El tajo: el primer trazo
+C 8630 Otros dos, y a negro
+C 8640 El que corta, en el centro
+C 8650 Una mitad del demonio se va a la izquierda
+C 8660 Y la otra a la derecha
+C 8670 A la pantalla
+
+B 9000 5. LA ENTRADA
+R 9000 entrada
+C 9000 Las habitaciones
+C 9010 Los dos ruidos de la casa
+C 9030 F(15), si ya se ha mirado
+C 9040 La entrada, llena de sangre
+C 9050 Con otra música
+R 9100 entrada_menu
+C 9100 Mirar, hablar, moverse
+C 9110 Sus nombres
+C 9120 A dónde llevan
+C 9130 La sangre se ha pegado por todas partes
+C 9140 Es casi negra: no parece de persona
+C 9150 «¡Papá! ¡Mamá! ¡Yoshimi!»
+C 9160 Nadie contesta
+C 9500 Su dibujo
+R 9510 entrada_dibuja
+C 9510 La entrada
+R 10000 pasos
+C 10000 Por la casa
+C 10010 Borra la escena
+C 10020 Tres sitios
+C 10030 La escalera, la cocina, la sala
+C 10040 A dónde llevan
+
+B 11000 6. LA COCINA
+R 11000 cocina
+C 11000 F(15), si ha visto los demonios de los fogones; F(16), si hay demonios; F(1), si ya los ha quemado. No hace falta para acabar
+C 11010 La cocina
+C 11020 La enciende
+R 11030 cocina_menu
+C 11030 El fuego se ofrece si ya los ha visto bien
+C 11035 Lee los nombres
+C 11040 Mirar, registrar, concentrarse, moverse, encender el gas
+C 11050 A dónde llevan
+C 11060 También la han destrozado
+C 11070 «¡Aquí también hay demonios!»
+C 11080 Registrar: nada raro, si no se ha concentrado antes
+C 11090 «Estos son...» y la pista: F(15) a 1
+C 11100 Concentrarse: con ellos a la vista, ataca; después de quemarlos, no queda nada
+C 11105 Se concentra y aparecen
+C 11110 «¡Hay demonios!» F(16) a 1
+C 11120 «¡Kihado, Sohaken!» Los corta, y vuelven
+C 11130 La primera vez, sin decir nada
+C 11140 «¡Así no se acaban!»
+C 11150 «¡De verdad que no se acaban!»
+C 11160 «¡Que no se acaban!» De ahí en adelante, siempre esta
+C 11170 No los puede dejar ahí
+C 11180 Sin demonios, a otro sitio
+C 11190 Enciende el gas: arden. F(1) a 1
+R 11510 cocina_dibuja
+C 11510 La cocina
+R 11520 cocina_espadazo
+C 11520 El tajo en cuatro dibujos
+C 11530 El último, con un fogonazo
+
+B 12000 7. LA SALA
+R 12000 sala
+C 12000 F(15), si ha abierto el primer armario
+C 12010 La sala, con sangre en las cortinas
+C 12020 La enciende
+R 12030 sala_menu
+C 12030 Cuatro órdenes
+C 12035 Lee los nombres
+C 12040 Mirar, hablar, registrar, moverse
+C 12050 Después de lo del armario, solo se puede ir a la escalera
+C 12060 También aquí hay sangre
+C 12070 «¡Salid, demonios!»
+C 12080 El armario de las mantas; la segunda vez, el de la ropa
+C 12085 En el primero, nada
+C 12090 En el segundo, su madre
+C 12100 F(2) a 1
+C 12110 Oye la voz de su padre en la escalera
+C 12120 Corre a la escalera; sin haberla encontrado, a donde se quiera
+R 12510 sala_dibuja
+C 12510 La sala
+R 12520 sala_mantas
+C 12520 El armario de las mantas, con el ruido de la puerta
+R 12530 sala_madre
+C 12530 El otro armario
+
+B 13000 8. LA ESCALERA
+R 13000 escalera
+C 13000 F(15), si se ha concentrado
+C 13010 La escalera
+C 13020 La enciende
+R 13030 escalera_menu
+C 13030 Tres órdenes
+C 13035 Lee los nombres
+C 13040 Mirar, moverse, concentrarse
+C 13050 A dónde llevan
+C 13060 Nota el rencor de alguien. Hace falta haber visto a su madre y concentrarse
+C 13070 Algo cae rodando por la escalera
+C 13080 La vista baja
+C 13090 Es su padre
+C 13100 La vista sube, hasta el demonio de arriba
+C 13110 «Espera, Yoshitaka. Tal como estás no puedes ganar»
+C 13120 «¿Y qué hago?»
+C 13130 «Únete a mí»
+C 13140 «¿Por qué tenemos que unirnos?»
+C 13150 «No hay tiempo. Yo no puedo salir a tu mundo»
+C 13160 «Con tu fuerza, quizá»
+C 13170 «¡Vale! ¡Une lo que quieras!»
+C 13180 Cambia de motor y al acto 4
+C 13200 Concentrarse: un fogonazo. F(15) a 1
+C 13210 Moverse: «¿A dónde?», si ya ha visto a su madre
+C 13500 Los dibujos de la escalera
+R 13510 escalera_dibuja
+C 13510 La escalera
+R 13520 escalera_baja
+C 13520 Baja punto a punto
+R 13530 escalera_sube
+C 13530 Y sube
+R 13540 escalera_fondo
+C 13540 El fondo, a la página 0
+R 13550 escalera_copia
+C 13550 Lo montado, a la pantalla
+R 13560 escalera_rueda
+C 13560 La cabeza cae en tres dibujos, cada vez más grande. El primero
+C 13570 El segundo
+C 13580 El tercero
+C 13590 Y desaparece

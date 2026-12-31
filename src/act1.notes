@@ -1,0 +1,364 @@
+# ACT1.BAS: la clase, el samurai, el pasillo, el espejo, el titulo y el hospital. Lo comun con los demas actos, en src/comun.notes.
+
+V GX columna de la letra; en las animaciones, por dónde va lo que se mueve
+V GY fila de la letra; en las animaciones, el otro borde
+V I2 cuentas, por fuera de las que ya usan I
+V J cuentas
+V HP cuántas veces se puede huir del samurái: cinco
+
+B 10 PREPARAR LA PANTALLA
+C 10 SCREEN 5 con la página 3 a la vista; la memoria desde D400, para los colores de A1.PL
+C 100 A la primera escena
+C 620 SI vale siempre 0: la música entra de golpe
+C 630 Con SI, entraría poco a poco. No pasa nunca
+C 700 Para los ruidos
+C 720 Los programas ponen el _SOUT directamente: aquí no se llega
+C 805 Enciende la pantalla, por si estaba apagada
+C 860 El disco no es: lo dice y va a la 88080, que no existe (el BASIC guarda una 8808 y una 0): se para con un error. Los otros actos dicen 880
+C 1020 Apagada: ahora los colores se cargan en la 1052
+C 1030 También; al quitarla se llevaron la F de FOR
+C 1050 Los kanji de este acto, a la página 0
+C 1052 Los 16 juegos de colores; pone el primero
+C 1110 Diez opciones y 21 avisos
+C 1115 Todos los avisos a cero
+C 1490 Listo
+
+B 5000 1. LA CLASE
+R 5000 clase
+C 5000 F(1), cuánto se ha visto; F(2), si se ha hablado con el compañero
+C 5010 La clase y el samurái en tres trozos
+C 5020 El protagonista en su mesa
+C 5030 Dibuja la clase con la pantalla ya negra
+C 5040 Y la enciende despacio
+R 5100 clase_menu
+C 5100 Mirar, dormir, hablar, golpear
+C 5110 Sus nombres
+C 5120 Cada una a su sitio
+C 5130 Mirar: delante, al lado o alrededor
+C 5140 Los tres nombres
+C 5150 Y a dónde llevan
+C 5155 Delante: con F(1) a 0, la primera vez; con 3, el final de la escena
+C 5160 La primera: la clase es un aburrimiento
+C 5170 Y él se cae de sueño
+C 5180 El samurái parpadea dos veces delante de la pizarra
+C 5190 La segunda: ve otra vez al samurái y se queda helado
+C 5200 Grita: ya se ha convencido de que está ahí
+C 5210 El profesor le riñe
+C 5220 Él insiste
+C 5230 Y el profesor también
+C 5240 Nadie más lo ve. El samurái se queda, y a la escena siguiente
+C 5250 Al lado: Osawa, que quiere saber qué pasa
+C 5260 Alrededor: el profesor le ve mirando a todas partes
+C 5270 Dormir: solo se puede antes de ver nada
+C 5280 Tiene sueño
+C 5290 Se le ha quitado del susto
+C 5300 Hablar antes de ver nada: se aburre en voz alta
+C 5310 Si ya habló con Osawa y ha vuelto a mirar, la segunda charla
+C 5320 Le pregunta a Osawa si ha visto algo raro
+C 5330 «¿El qué?»
+C 5340 «Un samurái, o algo así...»
+C 5350 «Estás muy raro últimamente.» F(2) a 1
+C 5360 Le vuelve a preguntar y no acaba la frase
+C 5370 Osawa se harta. F(1) a 3: ya se puede acabar la escena mirando delante
+C 5380 Golpear: al de delante, que se queja. No sirve para nada
+
+B 5500 1. SUS DIBUJOS
+C 5500 Las rutinas de la primera escena
+R 5510 clase_mesa
+C 5510 El protagonista en la mesa
+R 5520 clase_lapiz
+C 5520 Hace girar el lápiz: cuatro dibujos de la mano. Este es el primero
+C 5530 El segundo
+C 5540 El tercero
+C 5550 Y de vuelta al primero
+R 5560 clase_parpadeo
+C 5560 El samurái aparece fila a fila con XOR: otra pasada igual lo borra
+R 5570 clase_fondo
+C 5570 La clase entera
+C 5580 El cuerpo, igual
+C 5590 Y los pies
+R 5600 clase_profesor
+C 5600 El profesor, de cara
+R 5610 clase_osawa
+C 5610 Las ventanas, con el protagonista de espaldas
+R 5620 clase_osawa_habla
+C 5620 Osawa se vuelve
+R 5630 clase_susto
+C 5630 El protagonista con los ojos como platos
+R 5640 clase_dice
+C 5640 Una frase desde su mesa: gira el lápiz, la escribe y vuelve a la clase
+R 5650 clase_golpe
+C 5650 El de delante, tocándose la cabeza
+R 5660 clase_samurai
+C 5660 El samurái, entero y ya fijo: la cabeza
+C 5670 El cuerpo
+C 5680 Y los pies
+
+B 6000 2. DELANTE DEL SAMURAI
+R 6000 susto
+C 6000 F(2), cómo va: 1, ya está de pie; 2, el samurái le ha cogido
+R 6100 susto_menu
+C 6100 Hablar, huir, levantarse, sentarse
+C 6110 Sus nombres
+C 6120 A dónde lleva cada una
+C 6130 Hablar: de pie, solo le sale un insulto
+C 6140 Sentado: le pregunta a Osawa si lo ve, y Osawa cree que está mal de la cabeza
+C 6150 Vuelve a la clase, con el samurái quitado hasta el próximo dibujo
+C 6160 La segunda vez, «¡monstruo!»
+C 6170 Lo mismo, de pie
+C 6180 Huir: con F(2) a 1 o a 2, sale
+C 6190 Sentado no puede: el miedo no le deja, y arrastra la silla
+C 6200 Levantarse: si ya lo está, le riñe la 6250
+C 6210 Se levanta de un salto
+C 6220 La clase vista desde atrás
+C 6230 El samurái de cerca y él de perfil
+C 6240 Todo se junta en una animación, y el profesor le manda sentarse. F(2) a 1
+C 6250 No está para eso
+C 6260 Sentarse: de pie, no quiere
+C 6270 Está sentado y aun así intenta sentarse, y se hace daño en la espalda
+C 6280 Vuelve a la clase
+C 6290 El samurái se le echa encima
+C 6300 Le habla, pero solo llegan trozos: «sigue...», «escucha a este...». Y le llama por su nombre
+C 6310 La clase, con el samurái en ella. F(2) a 2
+C 6320 La segunda huida: corre hacia la puerta
+C 6330 El profesor le pregunta a dónde va
+C 6340 Al pasillo
+
+B 6500 2. SUS DIBUJOS
+C 6500 Las rutinas de la segunda escena
+R 6510 susto_grita
+C 6510 Él, gritando
+R 6520 susto_dice
+C 6520 Una frase con ese dibujo
+R 6540 susto_levanta
+C 6540 Se levanta: 64 pasos; el fondo se desliza hacia un lado
+C 6550 El samurái y él se juntan por los dos lados
+C 6560 Todo montado en la página 0 y copiado de una vez, para que no parpadee
+R 6570 susto_brazos
+C 6570 El samurái crece desde el centro: primero una raya
+C 6580 Que se abre hacia arriba y hacia abajo
+R 6590 susto_mano
+C 6590 Su mano se acerca y le agarra
+R 6600 susto_clase
+C 6600 La clase con él y el samurái
+R 6610 susto_puerta
+C 6610 Las puertas del fondo
+R 6620 susto_huye
+C 6620 Abre la puerta en cuatro pasos, con ruido
+C 6630 Guarda el fondo para dibujar encima
+C 6640 Corre: primer dibujo
+C 6650 El segundo
+C 6660 El tercero
+C 6665 El cuarto
+C 6670 Ya ha salido
+R 6680 susto_repone
+C 6680 Devuelve el fondo a la copia
+R 6690 susto_copia
+C 6690 Y lleva la copia a la pantalla
+R 6700 susto_profesor
+C 6700 El profesor sale detrás
+C 6710 Y señala
+
+B 7000 3. EL PASILLO
+R 7000 pasillo
+C 7000 F(1), lo que ha visto; F(2), el extintor: 2, en la mano; 3, sin el seguro
+C 7010 El pasillo y él corriendo
+C 7020 El extintor y el samurái
+C 7025 Los colores de la carrera: el sexto juego
+C 7030 La música de la persecución
+C 7040 Entra corriendo
+R 7050 pasillo_extintor
+C 7050 Llega al extintor y se para, jadeando
+R 7100 pasillo_menu
+C 7100 Mirar, coger, usar, huir
+C 7110 Sus nombres
+C 7120 A dónde lleva cada una
+C 7130 Mirar: el samurái le sigue
+C 7140 Mirar otra vez: hay un extintor. Solo entonces se puede coger
+C 7145 Con él en la mano, solo ve al samurái
+C 7150 «¿El qué?»: no hay nada que coger o que usar
+C 7160 Coger: la primera vez, el extintor
+C 7170 Ya lo tiene
+C 7180 Coger otra vez: le quita el seguro
+C 7190 Usar: hace falta tenerlo
+C 7200 Con el seguro puesto no dispara: «¡No puedo apretar la palanca!»
+C 7210 Sin el seguro, dispara: a la escena siguiente
+C 7220 Huir sin él: le tiemblan las piernas
+C 7230 Huir con él: lo tira
+C 7240 Se tropieza
+C 7250 Una huida menos. Cada una, con un grito distinto
+C 7260 A la quinta le dan: salta directamente al título, sin pasar por el espejo
+C 7270 La primera
+C 7280 La segunda: «¿Otra vez?»
+C 7290 La tercera
+C 7300 La cuarta: «¡Ya no puedo más!»
+C 7305 Se cae, y el pasillo empieza de nuevo
+C 7310 Si llevaba el extintor, sigue sabiendo dónde está
+C 7320 Pero lo ha perdido
+
+B 7500 3. SUS DIBUJOS
+C 7500 Las rutinas del pasillo
+R 7510 pasillo_monta
+C 7510 Las rayas de fondo y su cara, de perfil
+R 7520 pasillo_corre
+C 7520 Corre: la cara baja y sube 8 puntos, 51 veces
+C 7525 Mientras, los tres colores de las rayas se turnan: parece que pasan
+C 7530 La cara, 8 puntos más abajo
+C 7535 Otro turno de colores
+C 7540 Y otros 8
+C 7545 El tercero
+C 7550 Otra vuelta
+R 7560 pasillo_pared
+C 7560 La pared con el extintor; guarda un trozo para dibujar encima
+R 7570 pasillo_llega
+C 7570 Tres pasos: el primero
+C 7580 El segundo
+C 7590 El tercero
+R 7600 pasillo_copia
+C 7600 Lo lleva a la pantalla y repone el fondo
+R 7610 pasillo_apunta
+C 7610 Él con el extintor, visto desde el samurái
+R 7620 pasillo_brazo
+C 7620 Levanta la manguera
+R 7630 pasillo_disparo
+C 7630 Todo se pone blanco y vuelve: solo cambia el color 1, el del fondo
+R 7640 pasillo_tropieza
+C 7640 Él, por el suelo
+R 7650 pasillo_tiembla
+C 7650 El dibujo tiembla al azar, 21 veces
+
+B 8000 4. EL SAMURAI Y EL ESPEJO
+R 8000 espejo
+C 8000 Calla la música: la misma orden, dos veces
+C 8010 Las caras de los dos
+C 8020 El espejo, en cinco dibujos
+C 8025 Las dos voces de la escena, a la memoria
+C 8030 Otra vez la música de la persecución
+C 8040 Enciende los colores
+R 8050 espejo_cara
+C 8050 Un fondo azul
+C 8060 Y él encima
+C 8070 Un título que se quedó en comentario
+C 8080 Enciende la pantalla
+R 8090 espejo_menu
+C 8090 Huir, disculparse, lanzar
+C 8100 Sus nombres
+C 8110 A dónde lleva cada una
+C 8120 Huir: las piernas no le responden
+C 8125 Disculparse: «¿Qué tienes contra mí?»
+C 8128 El samurái contesta a trozos: «este... salvarte...»
+C 8130 Lanzar: le tira el extintor gritando. El grito es una voz grabada; el 5 la hace más lenta y grave
+C 8140 Dos dibujos del lanzamiento
+C 8150 Sale volando hacia la izquierda, y se ve al samurái
+C 8170 El extintor le atraviesa
+C 8180 Negro
+C 8210 Y aparece un espejo, con el extintor llegando
+C 8220 «¡Maldición!» Detrás del samurái había un espejo, y se rompe
+C 8230 Prepara un hueco en la página 1 para montar la figura
+C 8240 Él, con la mano llena de sangre
+C 8250 La sangre baja por la mano: cuatro dibujos
+C 8255 Deja puesto el último
+C 8260 La vista sube despacio, de una fila en una
+C 8270 Y sigue
+C 8275 Cambia un brazo a mitad de subida
+C 8280 Más arriba
+C 8290 El otro
+C 8300 Hasta la cabeza
+C 8310 Negro
+C 8330 Al título
+C 8340 Las animaciones de esta escena
+R 8350 espejo_limpia
+C 8350 Un hueco azul en la página 0
+R 8360 espejo_lanza_1
+C 8360 Él, cogiendo impulso
+R 8380 espejo_azul
+C 8380 El fondo azul
+R 8390 espejo_copia
+C 8390 El hueco, a la pantalla
+R 8400 espejo_lanza_2
+C 8400 Con el extintor en alto
+R 8410 espejo_lanza_3
+C 8410 Y después de soltarlo
+R 8440 espejo_sale
+C 8440 Se desliza hacia la izquierda
+C 8450 Un punto cada vez
+R 8460 espejo_samurai
+C 8460 El samurái, de frente
+R 8470 espejo_rompe
+C 8470 El espejo se rompe en cinco dibujos, con el ruido de cristales grabado
+
+B 9000 EL TITULO
+R 9000 titulo
+C 9000 Aquí llega también quien huye cinco veces
+C 9010 El título y el hospital, en el mismo fichero
+C 9012 Página 2 limpia, para la escena siguiente
+C 9015 Los colores del título
+C 9020 Una raya ancha que cruza la pantalla
+C 9100 Las dos primeras letras de «Megazu»
+C 9110 Y las otras dos
+C 9120 La punta que falta; todo a negro
+C 9130 Con su música, y a los tres segundos aparece
+C 9140 «Samurai King» llega desde la derecha, frenando
+C 9150 Y se queda
+C 9160 Una pausa
+C 9200 Un brillo sube en diagonal por la cuchilla, en once casillas: guarda lo que hay debajo
+C 9210 Lo pone
+C 9220 Y devuelve lo de antes
+C 9230 El segundo trozo del brillo
+C 9240 Igual
+C 9250 Igual
+C 9260 Con un golpe, dos colores suben hasta el blanco
+C 9270 Y los otros dos
+C 9280 Bajan otra vez
+C 9290 El de la raya se queda en azul
+C 9300 El título, en rojo; y un buen rato quieto
+C 9310 La música se apaga y a negro
+
+B 10000 5. EL HOSPITAL
+R 10000 hospital
+C 10000 Colores de hospital. F(1), lo que ha visto
+C 10010 Se despierta: «¿Dónde estoy?»
+C 10020 Se abre una rendija y se ve el gotero
+R 10030 hospital_menu
+C 10030 Mirar y hablar
+C 10100 Sus nombres
+C 10110 A dónde lleva cada una
+C 10120 Mirar, según las veces
+C 10130 La primera: algo borroso
+C 10140 La segunda: nota que hay alguien
+C 10150 La tercera: su madre, con música
+C 10160 «Por fin despiertas.»
+C 10170 De ahí en adelante, solo dice que está
+C 10180 Hablar sin haberla visto: «¿Habrá alguien?»
+C 10200 «¿Estás bien?»
+C 10210 «¿Y el samurái?»
+C 10220 «Eso no existe. ¿Qué te pasa?»
+C 10230 «Lo he visto...»
+C 10240 «Si tú también empiezas con eso...»: es la primera pista de la hermana
+C 10250 Prepara el último dibujo
+C 10260 Su madre se echa a llorar sobre la cama
+C 10270 La música se va con la imagen
+C 10280 Cambia de motor y al segundo acto
+
+B 10500 5. SUS DIBUJOS
+C 10500 Las rutinas del hospital
+R 10510 hospital_monta
+C 10510 La habitación, montada en la página 2 sin la madre
+R 10520 hospital_rendija
+C 10520 El gotero, abriéndose desde el centro como un ojo
+R 10530 hospital_madre
+C 10530 Pone a la madre en la página 2
+R 10540 hospital_ojo
+C 10540 Y otra rendija sobre ella
+R 10550 hospital_habla
+C 10550 Mueve la boca: dos dibujos, siete veces
+R 10560 hospital_abre
+C 10560 El plano se abre: la habitación entra por la derecha y él aparece en la cama
+R 10570 hospital_mira
+C 10570 La madre, con la cara seria
+R 10575 hospital_pena
+C 10575 Y con pena
+R 10580 hospital_habla_2
+C 10580 La boca otra vez, ya con esa cara
+R 10590 hospital_llora
+C 10590 La madre, sobre la cama
